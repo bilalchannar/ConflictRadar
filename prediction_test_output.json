@@ -1,0 +1,51 @@
+{
+  "risk_score": 0.3412210080284825,
+  "threshold": 0.3268790762894316,
+  "above_threshold": true,
+  "operating_point": "balanced",
+  "risk_score_kind": "uncalibrated_model_score",
+  "operating_points": {
+    "balanced": {
+      "threshold": 0.3268790762894316,
+      "above_threshold": true
+    },
+    "precision": {
+      "threshold": 0.6064933025812974,
+      "above_threshold": false
+    }
+  },
+  "model_status": "research_candidate",
+  "features": {
+    "files_a": 1,
+    "files_b": 1,
+    "shared_files": 1,
+    "file_jaccard": 1.0,
+    "overlap_hunk_pairs": 1,
+    "line_overlap_files": 1,
+    "net_added_a": 1,
+    "net_deleted_a": 1,
+    "net_added_b": 1,
+    "net_deleted_b": 1,
+    "shared_net_churn": 4,
+    "commits_a": 1,
+    "commits_b": 1,
+    "authors_a": 1,
+    "authors_b": 1,
+    "shared_authors": 1,
+    "author_jaccard": 1.0,
+    "commit_churn_a": 2,
+    "commit_churn_b": 2,
+    "shared_commit_touches": 2,
+    "file_type_count": 1,
+    "binary_files": 0,
+    "divergence_hours": 0.06666666666666667,
+    "last_commit_gap_hours": 0.016666666666666666,
+    "snapshot_conflict": 1
+  },
+  "shared_files": [
+    "conflict.txt"
+  ],
+  "snapshot_conflict": 1,
+  "observed_at": 1796907411,
+  "feature_version": "1.0.0"
+}

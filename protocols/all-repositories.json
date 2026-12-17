@@ -1,0 +1,374 @@
+[
+  {
+    "repository": "pallets/flask",
+    "language_group": "Python",
+    "url": "https://github.com/pallets/flask.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "psf/requests",
+    "language_group": "Python",
+    "url": "https://github.com/psf/requests.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "pytest-dev/pytest",
+    "language_group": "Python",
+    "url": "https://github.com/pytest-dev/pytest.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "encode/httpx",
+    "language_group": "Python",
+    "url": "https://github.com/encode/httpx.git",
+    "provisional_split": "validation"
+  },
+  {
+    "repository": "pallets/click",
+    "language_group": "Python",
+    "url": "https://github.com/pallets/click.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "django/django",
+    "language_group": "Python",
+    "url": "https://github.com/django/django.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "sympy/sympy",
+    "language_group": "Python",
+    "url": "https://github.com/sympy/sympy.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "expressjs/express",
+    "language_group": "JavaScript-TypeScript",
+    "url": "https://github.com/expressjs/express.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "koajs/koa",
+    "language_group": "JavaScript-TypeScript",
+    "url": "https://github.com/koajs/koa.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "axios/axios",
+    "language_group": "JavaScript-TypeScript",
+    "url": "https://github.com/axios/axios.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "reduxjs/redux",
+    "language_group": "JavaScript-TypeScript",
+    "url": "https://github.com/reduxjs/redux.git",
+    "provisional_split": "validation"
+  },
+  {
+    "repository": "tj/commander.js",
+    "language_group": "JavaScript-TypeScript",
+    "url": "https://github.com/tj/commander.js.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "webpack/webpack",
+    "language_group": "JavaScript-TypeScript",
+    "url": "https://github.com/webpack/webpack.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "eslint/eslint",
+    "language_group": "JavaScript-TypeScript",
+    "url": "https://github.com/eslint/eslint.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "gin-gonic/gin",
+    "language_group": "Go",
+    "url": "https://github.com/gin-gonic/gin.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "labstack/echo",
+    "language_group": "Go",
+    "url": "https://github.com/labstack/echo.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "spf13/cobra",
+    "language_group": "Go",
+    "url": "https://github.com/spf13/cobra.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "go-chi/chi",
+    "language_group": "Go",
+    "url": "https://github.com/go-chi/chi.git",
+    "provisional_split": "validation"
+  },
+  {
+    "repository": "sirupsen/logrus",
+    "language_group": "Go",
+    "url": "https://github.com/sirupsen/logrus.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "prometheus/prometheus",
+    "language_group": "Go",
+    "url": "https://github.com/prometheus/prometheus.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "spf13/viper",
+    "language_group": "Go",
+    "url": "https://github.com/spf13/viper.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "clap-rs/clap",
+    "language_group": "Rust",
+    "url": "https://github.com/clap-rs/clap.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "serde-rs/serde",
+    "language_group": "Rust",
+    "url": "https://github.com/serde-rs/serde.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "tokio-rs/axum",
+    "language_group": "Rust",
+    "url": "https://github.com/tokio-rs/axum.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "BurntSushi/ripgrep",
+    "language_group": "Rust",
+    "url": "https://github.com/BurntSushi/ripgrep.git",
+    "provisional_split": "validation"
+  },
+  {
+    "repository": "rayon-rs/rayon",
+    "language_group": "Rust",
+    "url": "https://github.com/rayon-rs/rayon.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "tokio-rs/tokio",
+    "language_group": "Rust",
+    "url": "https://github.com/tokio-rs/tokio.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "rust-lang/cargo",
+    "language_group": "Rust",
+    "url": "https://github.com/rust-lang/cargo.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "junit-team/junit4",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/junit-team/junit4.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "mockito/mockito",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/mockito/mockito.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "google/gson",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/google/gson.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "square/okhttp",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/square/okhttp.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "square/retrofit",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/square/retrofit.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "junit-team/junit5",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/junit-team/junit5.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "spring-projects/spring-boot",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/spring-projects/spring-boot.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "sinatra/sinatra",
+    "language_group": "Ruby",
+    "url": "https://github.com/sinatra/sinatra.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "puma/puma",
+    "language_group": "Ruby",
+    "url": "https://github.com/puma/puma.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "rack/rack",
+    "language_group": "Ruby",
+    "url": "https://github.com/rack/rack.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "rubocop/rubocop",
+    "language_group": "Ruby",
+    "url": "https://github.com/rubocop/rubocop.git",
+    "provisional_split": "validation"
+  },
+  {
+    "repository": "rspec/rspec-core",
+    "language_group": "Ruby",
+    "url": "https://github.com/rspec/rspec-core.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "rails/rails",
+    "language_group": "Ruby",
+    "url": "https://github.com/rails/rails.git",
+    "provisional_split": "train"
+  },
+  {
+    "repository": "jekyll/jekyll",
+    "language_group": "Ruby",
+    "url": "https://github.com/jekyll/jekyll.git",
+    "provisional_split": "test"
+  },
+  {
+    "repository": "scikit-learn/scikit-learn",
+    "language_group": "Python",
+    "url": "https://github.com/scikit-learn/scikit-learn.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "matplotlib/matplotlib",
+    "language_group": "Python",
+    "url": "https://github.com/matplotlib/matplotlib.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "scipy/scipy",
+    "language_group": "Python",
+    "url": "https://github.com/scipy/scipy.git",
+    "provisional_split": "fresh_test"
+  },
+  {
+    "repository": "nodejs/node",
+    "language_group": "JavaScript-TypeScript",
+    "url": "https://github.com/nodejs/node.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "vitejs/vite",
+    "language_group": "JavaScript-TypeScript",
+    "url": "https://github.com/vitejs/vite.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "sveltejs/svelte",
+    "language_group": "JavaScript-TypeScript",
+    "url": "https://github.com/sveltejs/svelte.git",
+    "provisional_split": "fresh_test"
+  },
+  {
+    "repository": "etcd-io/etcd",
+    "language_group": "Go",
+    "url": "https://github.com/etcd-io/etcd.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "hashicorp/consul",
+    "language_group": "Go",
+    "url": "https://github.com/hashicorp/consul.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "gohugoio/hugo",
+    "language_group": "Go",
+    "url": "https://github.com/gohugoio/hugo.git",
+    "provisional_split": "fresh_test"
+  },
+  {
+    "repository": "nushell/nushell",
+    "language_group": "Rust",
+    "url": "https://github.com/nushell/nushell.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "sharkdp/fd",
+    "language_group": "Rust",
+    "url": "https://github.com/sharkdp/fd.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "uutils/coreutils",
+    "language_group": "Rust",
+    "url": "https://github.com/uutils/coreutils.git",
+    "provisional_split": "fresh_test"
+  },
+  {
+    "repository": "apache/commons-lang",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/apache/commons-lang.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "netty/netty",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/netty/netty.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "checkstyle/checkstyle",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/checkstyle/checkstyle.git",
+    "provisional_split": "fresh_test"
+  },
+  {
+    "repository": "discourse/discourse",
+    "language_group": "Ruby",
+    "url": "https://github.com/discourse/discourse.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "sidekiq/sidekiq",
+    "language_group": "Ruby",
+    "url": "https://github.com/sidekiq/sidekiq.git",
+    "provisional_split": "development"
+  },
+  {
+    "repository": "fluent/fluentd",
+    "language_group": "Ruby",
+    "url": "https://github.com/fluent/fluentd.git",
+    "provisional_split": "fresh_test"
+  },
+  {
+    "repository": "containerd/containerd",
+    "language_group": "Go",
+    "url": "https://github.com/containerd/containerd.git",
+    "provisional_split": "fresh_test"
+  },
+  {
+    "repository": "jenkinsci/jenkins",
+    "language_group": "Java-JVM",
+    "url": "https://github.com/jenkinsci/jenkins.git",
+    "provisional_split": "fresh_test"
+  }
+]

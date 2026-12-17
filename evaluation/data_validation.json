@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "expanded_outcomes": 34269,
+  "linked_expanded_snapshots": 13818,
+  "independent_replays": 60,
+  "recomputed_vectors": 16,
+  "nested_predictions_checked": 7046,
+  "fresh_primary_cases": 2047,
+  "family_disjoint": true,
+  "model_freeze_hash_verified": true,
+  "default_balanced_verified": true,
+  "model_sha256": "9b2f6276b57749d9ecc9c54f2dc0308fd20d0b5bbbe050b9108732f7b4b54d5f",
+  "note": "Modern Git replay and software checks, not independently documented historical developer outcomes."
+}

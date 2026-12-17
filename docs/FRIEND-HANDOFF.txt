@@ -1,0 +1,9 @@
+ConflictRadar v3 handoff
+
+This bundle contains the trained model, inference code, the combined 7,046-row development feature set, nested development predictions, evaluation reports, provenance, and the requested helper scripts. The raw Git clones and the separate raw v1/v3 mining inputs are not included, so train_v3.py cannot reproduce the complete run by itself. For model-only experiments, train directly from data/development_features.jsonl and compare with data/nested_predictions.jsonl.
+
+Environment: Python 3.13. Paths in examples assume D:\ConflictRadar-Corpus; edit them for your machine. Do not modify pipeline/engine.py when using the included model: predict.py checks its hash. To change the extractor, version it and retrain a new model.
+
+The eight preassigned v3 fresh-evaluation repository families have already been evaluated once; seven produced eligible 50% snapshots. Treat all eight as burned for tuning. Evaluate another version using new repositories or a newly defined fixed-age test. The included fresh_evaluation.json contains aggregate results only; raw fresh labels and per-case predictions are excluded.
+
+protocols/all-repositories.json lists the 62 repository URLs, split roles, and clone targets. Re-cloning the raw histories requires substantial storage and time.

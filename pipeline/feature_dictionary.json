@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "ordered_features": [
+    {
+      "name": "files_a",
+      "meaning": "Number of changed target-side paths from the observed merge base."
+    },
+    {
+      "name": "files_b",
+      "meaning": "Number of changed source-side paths from the observed merge base."
+    },
+    {
+      "name": "shared_files",
+      "meaning": "Paths changed on both observed sides."
+    },
+    {
+      "name": "file_jaccard",
+      "meaning": "Shared changed paths divided by union of changed paths."
+    },
+    {
+      "name": "overlap_hunk_pairs",
+      "meaning": "Number of overlapping zero-context edit-hunk pairs in common base coordinates; insertions use boundary-aware comparisons."
+    },
+    {
+      "name": "line_overlap_files",
+      "meaning": "Shared paths containing at least one overlapping hunk pair."
+    },
+    {
+      "name": "net_added_a",
+      "meaning": "Added text lines in target snapshot versus observed merge base."
+    },
+    {
+      "name": "net_deleted_a",
+      "meaning": "Deleted text lines in target snapshot versus observed merge base."
+    },
+    {
+      "name": "net_added_b",
+      "meaning": "Added text lines in source snapshot versus observed merge base."
+    },
+    {
+      "name": "net_deleted_b",
+      "meaning": "Deleted text lines in source snapshot versus observed merge base."
+    },
+    {
+      "name": "shared_net_churn",
+      "meaning": "Total added and deleted lines on shared paths across both snapshot diffs."
+    },
+    {
+      "name": "commits_a",
+      "meaning": "Commits reachable from observed target but not observed merge base."
+    },
+    {
+      "name": "commits_b",
+      "meaning": "Commits reachable from observed source but not observed merge base."
+    },
+    {
+      "name": "authors_a",
+      "meaning": "Distinct normalized author emails (name fallback when missing) in target unique commits."
+    },
+    {
+      "name": "authors_b",
+      "meaning": "Distinct normalized author emails (name fallback when missing) in source unique commits."
+    },
+    {
+      "name": "shared_authors",
+      "meaning": "Intersection size of the two unique-commit author sets."
+    },
+    {
+      "name": "author_jaccard",
+      "meaning": "Shared authors divided by author-set union size."
+    },
+    {
+      "name": "commit_churn_a",
+      "meaning": "Sum of additions/deletions against each unique target commit first parent; merge changes may be counted again."
+    },
+    {
+      "name": "commit_churn_b",
+      "meaning": "Sum of additions/deletions against each unique source commit first parent; merge changes may be counted again."
+    },
+    {
+      "name": "shared_commit_touches",
+      "meaning": "Sum of unique-commit path-change occurrences touching shared snapshot paths on both sides."
+    },
+    {
+      "name": "file_type_count",
+      "meaning": "Distinct lowercase suffixes among union of changed paths; extensionless paths form one category."
+    },
+    {
+      "name": "binary_files",
+      "meaning": "Binary changed-path occurrences summed across both sides; a shared binary path counts twice."
+    },
+    {
+      "name": "divergence_hours",
+      "meaning": "Observation cutoff minus observed merge-base committer timestamp, in hours."
+    },
+    {
+      "name": "last_commit_gap_hours",
+      "meaning": "Absolute difference between observed branch-tip committer timestamps in hours."
+    },
+    {
+      "name": "snapshot_conflict",
+      "meaning": "Native Git replay conflict state for the observed snapshots, 0 clean or 1 conflict. Unknowns are excluded."
+    }
+  ],
+  "metadata_only": [
+    "case_id",
+    "repository",
+    "family",
+    "split",
+    "snapshot_fraction",
+    "snapshot_at",
+    "merge_at",
+    "lead_time_hours",
+    "source_final",
+    "target_final"
+  ],
+  "not_implemented": [
+    "prior conflict frequency",
+    "merge-order proximity"
+  ]
+}

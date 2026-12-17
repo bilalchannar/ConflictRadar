@@ -1,0 +1,55 @@
+import {
+  Activity,
+  ArrowRight,
+  ArrowUp,
+  BookOpen,
+  Check,
+  ChevronDown,
+  CircleCheck,
+  Clock3,
+  FileText,
+  GitBranch,
+  GitFork,
+  History,
+  Info,
+  Layers,
+  LayoutDashboard,
+  Radar,
+  RefreshCw,
+  ScanLine,
+  Sparkles,
+  TriangleAlert,
+  ExternalLink,
+  X,
+} from "lucide-react";
+
+const icons = {
+  radar: Radar,
+  overview: LayoutDashboard,
+  branches: GitBranch,
+  analyze: ScanLine,
+  pairs: Layers,
+  history: History,
+  refresh: RefreshCw,
+  repository: GitFork,
+  github: ExternalLink,
+  externalLink: ExternalLink,
+  arrow: ArrowRight,
+  "arrow-up": ArrowUp,
+  clock: Clock3,
+  info: Info,
+  spark: Sparkles,
+  chevron: ChevronDown,
+  check: CircleCheck,
+  alert: TriangleAlert,
+  file: FileText,
+  activity: Activity,
+  book: BookOpen,
+  simpleCheck: Check,
+  close: X,
+};
+
+export function Icon({ name, size = 17, className = "" }) {
+  const IconComponent = icons[name] || Info;
+  return <IconComponent aria-hidden="true" className={className} size={size} strokeWidth={1.8} />;
+}

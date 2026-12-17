@@ -1,0 +1,35 @@
+{
+  "feature_names": [
+    "files_a",
+    "files_b",
+    "shared_files",
+    "file_jaccard",
+    "overlap_hunk_pairs",
+    "line_overlap_files",
+    "net_added_a",
+    "net_deleted_a",
+    "net_added_b",
+    "net_deleted_b",
+    "shared_net_churn",
+    "commits_a",
+    "commits_b",
+    "authors_a",
+    "authors_b",
+    "shared_authors",
+    "author_jaccard",
+    "commit_churn_a",
+    "commit_churn_b",
+    "shared_commit_touches",
+    "file_type_count",
+    "binary_files",
+    "divergence_hours",
+    "last_commit_gap_hours",
+    "snapshot_conflict"
+  ],
+  "thresholds": {
+    "balanced": 0.3268790762894316,
+    "precision": 0.6064933025812974
+  },
+  "default_operating_point": "balanced",
+  "extractor_sha256": "3cb3a2c1433904750f965173f7707554f977f1b633ca8d134c19eecd79c30021"
+}

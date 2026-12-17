@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Backend API Test Execution — ATC-06 to ATC-10 Passed</title>
+<style>
+body { margin:0; background:#eef2f5; color:#17222b; font-family:Consolas,monospace; }
+.header { background:#0b1f33; color:white; padding:22px 34px; }
+.header h1 { margin:0; font-family:Arial,sans-serif; font-size:26px; }
+.header p { margin:8px 0 0; color:#c9d7e3; }
+main { padding:22px 34px 40px; }
+section { background:white; border:1px solid #ccd6df; border-radius:8px; padding:10px 18px 18px; box-shadow:0 3px 12px rgba(20,40,60,.08); }
+pre { background:#10161d; color:#dbe8ef; border-radius:6px; margin:0; padding:18px; font-size:13px; line-height:1.45; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<div class="header"><h1>Backend API Test Execution — ATC-06 to ATC-10 Passed</h1><p>ConflictRadar real execution evidence — 2026-12-13</p></div>
+<main><section><pre>
+&gt; conflictradar-backend@1.0.0 test
+&gt; node --test tests/atc-backend-api.test.js tests/atc-postgres.test.js tests/atc-error-handling.test.js
+
+TAP version 13
+# Subtest: ATC-06 - health reports the live PostgreSQL connection
+ok 1 - ATC-06 - health reports the live PostgreSQL connection
+  ---
+  duration_ms: 282.942
+  ...
+# Subtest: ATC-07 - repository and branch endpoints return real fixture data
+ok 2 - ATC-07 - repository and branch endpoints return real fixture data
+  ---
+  duration_ms: 277.4357
+  ...
+# Subtest: ATC-08 - API rejects invalid analysis requests
+ok 3 - ATC-08 - API rejects invalid analysis requests
+  ---
+  duration_ms: 261.5857
+  ...
+# Subtest: ATC-09 - API executes the real predictor for a divergent branch pair
+ok 4 - ATC-09 - API executes the real predictor for a divergent branch pair
+  ---
+  duration_ms: 2794.563
+  ...
+# ConflictRadar prediction process failed. {
+#   code: 1,
+#   timedOut: false,
+#   branchesDoNotDiverge: true,
+#   stderr: &#x27;Traceback (most recent call last):\\r\\n&#x27; +
+#     &#x27;  File &quot;E:\\\\Final Year Project\\\\Implementation\\\\ConflictRadar\\\\pipeline\\\\predict.py&quot;, line 39, in &lt;module&gt;\\r\\n&#x27; +
+#     &quot;    if __name__==&#x27;__main__&#x27;:main()\\r\\n&quot; +
+#     &#x27;                            ~~~~^^\\r\\n&#x27; +
+#     &#x27;  File &quot;E:\\\\Final Year Project\\\\Implementation\\\\ConflictRadar\\\\pipeline\\\\predict.py&quot;, line 35, in main\\r\\n&#x27; +
+#     &#x27;    result=predict(a.model,json.loads(Path(a.request).read_text()),a.operating_point)\\r\\n&#x27; +
+#     &#x27;  File &quot;E:\\\\Final Year Project\\\\Implementation\\\\ConflictRadar\\\\pipeline\\\\predict.py&quot;, line 20, in predict\\r\\n&#x27; +
+#     &#x27;    e=Extractor(path);features,meta=e.extract(a,b,cutoff)\\r\\n&#x27; +
+#     &#x27;                                    ~~~~~~~~~^^^^^^^^^^^^\\r\\n&#x27; +
+#     &#x27;  File &quot;E:\\\\Final Year Project\\\\Implementation\\\\ConflictRadar\\\\pipeline\\\\engine.py&quot;, line 134, in extract\\r\\n&#x27; +
+#     &quot;    if base in (a,b):raise ValueError(&#x27;no_two_sided_divergence&#x27;)\\r\\n&quot; +
+#     &#x27;                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\r\\n&#x27; +
+#     &#x27;ValueError: no_two_sided_divergence&#x27;
+# }
+# Subtest: ATC-10 - API rejects invalid IDs and undiverged branch pairs
+ok 5 - ATC-10 - API rejects invalid IDs and undiverged branch pairs
+  ---
+  duration_ms: 2278.2156
+  ...
+# ConflictRadar prediction process failed. {
+#   code: &#x27;ENOENT&#x27;,
+#   timedOut: false,
+#   branchesDoNotDiverge: false,
+#   stderr: &#x27;&#x27;
+# }
+# Subtest: ATC-18 - missing Python process returns an error and does not persist
+ok 6 - ATC-18 - missing Python process returns an error and does not persist
+  ---
+  duration_ms: 503.4904
+  ...
+# Subtest: ATC-11 - PostgreSQL stores the complete prediction JSON
+ok 7 - ATC-11 - PostgreSQL stores the complete prediction JSON
+  ---
+  duration_ms: 3205.0133
+  ...
+# Subtest: ATC-12 - analysis history returns the saved record newest first
+ok 8 - ATC-12 - analysis history returns the saved record newest first
+  ---
+  duration_ms: 2384.3327
+  ...
+# Subtest: ATC-13 - individual analysis retrieval preserves prediction details
+ok 9 - ATC-13 - individual analysis retrieval preserves prediction details
+  ---
+  duration_ms: 2246.1213
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8449.2757
+</pre></section></main>
+</body>
+</html>

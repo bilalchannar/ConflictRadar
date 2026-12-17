@@ -1,0 +1,19 @@
+{
+  "repositories": [
+    {
+      "repository": "containerd/containerd",
+      "language_group": "Go",
+      "url": "https://github.com/containerd/containerd.git",
+      "provisional_split": "fresh_test"
+    },
+    {
+      "repository": "jenkinsci/jenkins",
+      "language_group": "Java-JVM",
+      "url": "https://github.com/jenkinsci/jenkins.git",
+      "provisional_split": "fresh_test"
+    }
+  ],
+  "max_cases_per_repository": 3000,
+  "reason": "Added before any v3 training or fresh labels because Hugo and Checkstyle acquisition yielded only 237 and 19 raw merge candidates. Original six fresh repositories remain included.",
+  "source_sha256": "934167c3bc3a5bbc2600c4f868bd1357162765dedd8701068ba933f5afa264f5"
+}

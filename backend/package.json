@@ -1,0 +1,26 @@
+{
+  "name": "conflictradar-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local REST API for ConflictRadar ML inference",
+  "main": "src/server.js",
+  "scripts": {
+    "build": "node --check src/server.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/atc-backend-api.test.js tests/atc-postgres.test.js tests/atc-error-handling.test.js",
+    "db:setup": "node src/scripts/setup-db.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@octokit/rest": "21.1.1",
+    "dotenv": "16.6.1",
+    "express": "4.22.3",
+    "pg": "8.16.3"
+  },
+  "devDependencies": {
+    "supertest": "7.1.4"
+  }
+}

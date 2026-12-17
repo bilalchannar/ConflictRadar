@@ -1,0 +1,15 @@
+.venv/
+.tsupgrader/
+**/__pycache__/
+*.py[cod]
+work/
+**/node_modules/
+backend/.env
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/.env.local
+frontend/.env.*.local
+repositories/github/
+.DS_Store
+Thumbs.db

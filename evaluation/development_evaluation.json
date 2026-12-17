@@ -1,0 +1,683 @@
+{
+  "protocol": {
+    "original_development_cases": 4449,
+    "added_development_cases": 2597,
+    "development_families": 38,
+    "selection": "Equal-weight mean of overall and currently-clean group-OOF average precision; no fresh-test labels.",
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "final_folds": 5,
+    "candidates": [
+      {
+        "max_leaf_nodes": 7,
+        "class_weight": null
+      },
+      {
+        "max_leaf_nodes": 7,
+        "class_weight": "balanced"
+      },
+      {
+        "max_leaf_nodes": 31,
+        "class_weight": null
+      },
+      {
+        "max_leaf_nodes": 31,
+        "class_weight": "balanced"
+      }
+    ],
+    "primary_operating_point": "balanced",
+    "original_test_excluded": true,
+    "fresh_repositories": [
+      "checkstyle/checkstyle",
+      "containerd/containerd",
+      "fluent/fluentd",
+      "gohugoio/hugo",
+      "jenkinsci/jenkins",
+      "scipy/scipy",
+      "sveltejs/svelte",
+      "uutils/coreutils"
+    ],
+    "supplement_protocol_sha256": "557bb12479d97266ee274d18025f49aa5afd40869897de6a7a455d7c20a97752",
+    "new_data_sha256": "c508118ab6d3ad52d2ce6668a2e96f82f71f737bd8b61af0db2ec53189f6f40c",
+    "old_data_sha256": "8ad85928f73ed97d1049e7e5e011f64b91c3ebb74d57244ebeaf7bb4309b0bca",
+    "trainer_sha256": "42b71e94ac3619e269966526ec17408d82c0f62c7baef4d797476923d8369fc6",
+    "validation_helper_sha256": "1cea461c323b4e0faec1e42f52b1d4bbb1636f12953c504f528b1829bb544823",
+    "extractor_sha256": "3cb3a2c1433904750f965173f7707554f977f1b633ca8d134c19eecd79c30021",
+    "threshold_rule": "F1 for balanced default; F0.5 for optional precision mode, selected solely from development OOF predictions."
+  },
+  "selected_parameters": {
+    "max_leaf_nodes": 7,
+    "class_weight": null
+  },
+  "thresholds": {
+    "balanced": 0.3268790762894316,
+    "precision": 0.6064933025812974
+  },
+  "final_selection": [
+    {
+      "parameters": {
+        "max_leaf_nodes": 7,
+        "class_weight": null
+      },
+      "overall_ap": 0.6799096290076724,
+      "currently_clean_ap": 0.34875158804682277,
+      "selection_score": 0.5143306085272475
+    },
+    {
+      "parameters": {
+        "max_leaf_nodes": 7,
+        "class_weight": "balanced"
+      },
+      "overall_ap": 0.6785765946995241,
+      "currently_clean_ap": 0.3480614388672894,
+      "selection_score": 0.5133190167834067
+    },
+    {
+      "parameters": {
+        "max_leaf_nodes": 31,
+        "class_weight": null
+      },
+      "overall_ap": 0.6615371985126287,
+      "currently_clean_ap": 0.3247990042129041,
+      "selection_score": 0.4931681013627664
+    },
+    {
+      "parameters": {
+        "max_leaf_nodes": 31,
+        "class_weight": "balanced"
+      },
+      "overall_ap": 0.6669820091022813,
+      "currently_clean_ap": 0.3268028712145774,
+      "selection_score": 0.49689244015842937
+    }
+  ],
+  "nested": {
+    "balanced": {
+      "n": 7046,
+      "conflicts": 1988,
+      "threshold": null,
+      "clean": {
+        "precision": 0.8695837780149414,
+        "recall": 0.8054567022538552,
+        "f1": 0.8362927229806014,
+        "support": 5058,
+        "roc_auc": 0.8228076943272924
+      },
+      "conflict": {
+        "precision": 0.5832274459974587,
+        "recall": 0.6926559356136821,
+        "f1": 0.6332490227638538,
+        "support": 1988,
+        "roc_auc": 0.8228076943272925
+      },
+      "average_precision": 0.6573894427763413,
+      "brier": 0.15032292154467244,
+      "confusion_matrix": [
+        [
+          4074,
+          984
+        ],
+        [
+          611,
+          1377
+        ]
+      ],
+      "note": "Predictions use independently selected thresholds for each outer fold."
+    },
+    "precision": {
+      "n": 7046,
+      "conflicts": 1988,
+      "threshold": null,
+      "clean": {
+        "precision": 0.8232638888888889,
+        "recall": 0.9375247133254251,
+        "f1": 0.8766870031429099,
+        "support": 5058,
+        "roc_auc": 0.8228076943272924
+      },
+      "conflict": {
+        "precision": 0.7542768273716952,
+        "recall": 0.4879275653923541,
+        "f1": 0.592547342700061,
+        "support": 1988,
+        "roc_auc": 0.8228076943272925
+      },
+      "average_precision": 0.6573894427763413,
+      "brier": 0.15032292154467244,
+      "confusion_matrix": [
+        [
+          4742,
+          316
+        ],
+        [
+          1018,
+          970
+        ]
+      ],
+      "note": "Predictions use independently selected thresholds for each outer fold."
+    }
+  },
+  "nested_currently_clean": {
+    "balanced": {
+      "n": 5621,
+      "conflicts": 972,
+      "threshold": null,
+      "clean": {
+        "precision": 0.8718116415958143,
+        "recall": 0.8601849860184986,
+        "f1": 0.8659592897358164,
+        "support": 4649,
+        "roc_auc": 0.7225325903088147
+      },
+      "conflict": {
+        "precision": 0.3713733075435203,
+        "recall": 0.3950617283950617,
+        "f1": 0.382851445663011,
+        "support": 972,
+        "roc_auc": 0.7225325903088144
+      },
+      "average_precision": 0.31711720851355646,
+      "brier": 0.14397439513417715,
+      "confusion_matrix": [
+        [
+          3999,
+          650
+        ],
+        [
+          588,
+          384
+        ]
+      ],
+      "note": "Predictions use independently selected thresholds for each outer fold."
+    },
+    "precision": {
+      "n": 5621,
+      "conflicts": 972,
+      "threshold": null,
+      "clean": {
+        "precision": 0.8327246165084002,
+        "recall": 0.9808560980856098,
+        "f1": 0.9007407407407407,
+        "support": 4649,
+        "roc_auc": 0.7225325903088147
+      },
+      "conflict": {
+        "precision": 0.38620689655172413,
+        "recall": 0.05761316872427984,
+        "f1": 0.10026857654431513,
+        "support": 972,
+        "roc_auc": 0.7225325903088144
+      },
+      "average_precision": 0.31711720851355646,
+      "brier": 0.14397439513417715,
+      "confusion_matrix": [
+        [
+          4560,
+          89
+        ],
+        [
+          916,
+          56
+        ]
+      ],
+      "note": "Predictions use independently selected thresholds for each outer fold."
+    }
+  },
+  "outer_folds": [
+    {
+      "trainer_sha256": "42b71e94ac3619e269966526ec17408d82c0f62c7baef4d797476923d8369fc6",
+      "training_families": [
+        "axios/axios",
+        "clap-rs/clap",
+        "discourse/discourse",
+        "django/django",
+        "encode/httpx",
+        "etcd-io/etcd",
+        "gin-gonic/gin",
+        "go-chi/chi",
+        "google/gson",
+        "hashicorp/consul",
+        "junit-team/junit4",
+        "koajs/koa",
+        "labstack/echo",
+        "matplotlib/matplotlib",
+        "mockito/mockito",
+        "nodejs/node",
+        "nushell/nushell",
+        "pallets/click",
+        "prometheus/prometheus",
+        "psf/requests",
+        "puma/puma",
+        "pytest-dev/pytest",
+        "reduxjs/redux",
+        "rubocop/rubocop",
+        "scikit-learn/scikit-learn",
+        "serde-rs/serde",
+        "sharkdp/fd",
+        "sidekiq/sidekiq",
+        "sinatra/sinatra",
+        "spf13/cobra",
+        "vitejs/vite",
+        "webpack/webpack"
+      ],
+      "validation_families": [
+        "apache/commons-lang",
+        "expressjs/express",
+        "netty/netty",
+        "rack/rack",
+        "rails/rails",
+        "tokio-rs/axum"
+      ],
+      "parameters": {
+        "max_leaf_nodes": 7,
+        "class_weight": "balanced"
+      },
+      "thresholds": {
+        "balanced": 0.5706081858777668,
+        "precision": 0.7363996615603945
+      },
+      "selection": [
+        {
+          "parameters": {
+            "max_leaf_nodes": 7,
+            "class_weight": null
+          },
+          "overall_ap": 0.7003144319373007,
+          "currently_clean_ap": 0.37874428096717727,
+          "selection_score": 0.539529356452239
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 7,
+            "class_weight": "balanced"
+          },
+          "overall_ap": 0.7024681311221195,
+          "currently_clean_ap": 0.3836757101819007,
+          "selection_score": 0.54307192065201
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 31,
+            "class_weight": null
+          },
+          "overall_ap": 0.696296741091864,
+          "currently_clean_ap": 0.3644489288481634,
+          "selection_score": 0.5303728349700136
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 31,
+            "class_weight": "balanced"
+          },
+          "overall_ap": 0.6991237985849743,
+          "currently_clean_ap": 0.36331573365185615,
+          "selection_score": 0.5312197661184153
+        }
+      ]
+    },
+    {
+      "trainer_sha256": "42b71e94ac3619e269966526ec17408d82c0f62c7baef4d797476923d8369fc6",
+      "training_families": [
+        "apache/commons-lang",
+        "axios/axios",
+        "discourse/discourse",
+        "django/django",
+        "encode/httpx",
+        "etcd-io/etcd",
+        "expressjs/express",
+        "go-chi/chi",
+        "google/gson",
+        "hashicorp/consul",
+        "koajs/koa",
+        "labstack/echo",
+        "matplotlib/matplotlib",
+        "mockito/mockito",
+        "netty/netty",
+        "pallets/click",
+        "prometheus/prometheus",
+        "psf/requests",
+        "puma/puma",
+        "pytest-dev/pytest",
+        "rack/rack",
+        "rails/rails",
+        "rubocop/rubocop",
+        "serde-rs/serde",
+        "sharkdp/fd",
+        "sidekiq/sidekiq",
+        "sinatra/sinatra",
+        "spf13/cobra",
+        "tokio-rs/axum",
+        "vitejs/vite",
+        "webpack/webpack"
+      ],
+      "validation_families": [
+        "clap-rs/clap",
+        "gin-gonic/gin",
+        "junit-team/junit4",
+        "nodejs/node",
+        "nushell/nushell",
+        "reduxjs/redux",
+        "scikit-learn/scikit-learn"
+      ],
+      "parameters": {
+        "max_leaf_nodes": 7,
+        "class_weight": null
+      },
+      "thresholds": {
+        "balanced": 0.29314177984996814,
+        "precision": 0.569048568986609
+      },
+      "selection": [
+        {
+          "parameters": {
+            "max_leaf_nodes": 7,
+            "class_weight": null
+          },
+          "overall_ap": 0.6724135870293645,
+          "currently_clean_ap": 0.3513538826272755,
+          "selection_score": 0.5118837348283201
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 7,
+            "class_weight": "balanced"
+          },
+          "overall_ap": 0.6695188184811439,
+          "currently_clean_ap": 0.35108898794436505,
+          "selection_score": 0.5103039032127545
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 31,
+            "class_weight": null
+          },
+          "overall_ap": 0.6485938110700254,
+          "currently_clean_ap": 0.3307863472749849,
+          "selection_score": 0.4896900791725052
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 31,
+            "class_weight": "balanced"
+          },
+          "overall_ap": 0.6526363835932217,
+          "currently_clean_ap": 0.32378087964128743,
+          "selection_score": 0.4882086316172546
+        }
+      ]
+    },
+    {
+      "trainer_sha256": "42b71e94ac3619e269966526ec17408d82c0f62c7baef4d797476923d8369fc6",
+      "training_families": [
+        "apache/commons-lang",
+        "clap-rs/clap",
+        "discourse/discourse",
+        "encode/httpx",
+        "etcd-io/etcd",
+        "expressjs/express",
+        "gin-gonic/gin",
+        "go-chi/chi",
+        "google/gson",
+        "junit-team/junit4",
+        "koajs/koa",
+        "matplotlib/matplotlib",
+        "mockito/mockito",
+        "netty/netty",
+        "nodejs/node",
+        "nushell/nushell",
+        "pallets/click",
+        "psf/requests",
+        "pytest-dev/pytest",
+        "rack/rack",
+        "rails/rails",
+        "reduxjs/redux",
+        "scikit-learn/scikit-learn",
+        "serde-rs/serde",
+        "sharkdp/fd",
+        "sidekiq/sidekiq",
+        "tokio-rs/axum",
+        "vitejs/vite",
+        "webpack/webpack"
+      ],
+      "validation_families": [
+        "axios/axios",
+        "django/django",
+        "hashicorp/consul",
+        "labstack/echo",
+        "prometheus/prometheus",
+        "puma/puma",
+        "rubocop/rubocop",
+        "sinatra/sinatra",
+        "spf13/cobra"
+      ],
+      "parameters": {
+        "max_leaf_nodes": 7,
+        "class_weight": "balanced"
+      },
+      "thresholds": {
+        "balanced": 0.5758105954227303,
+        "precision": 0.7714321784914465
+      },
+      "selection": [
+        {
+          "parameters": {
+            "max_leaf_nodes": 7,
+            "class_weight": null
+          },
+          "overall_ap": 0.6630316575835093,
+          "currently_clean_ap": 0.32808356506931996,
+          "selection_score": 0.4955576113264146
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 7,
+            "class_weight": "balanced"
+          },
+          "overall_ap": 0.6702596270800116,
+          "currently_clean_ap": 0.3324038457743288,
+          "selection_score": 0.5013317364271702
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 31,
+            "class_weight": null
+          },
+          "overall_ap": 0.6457941360544476,
+          "currently_clean_ap": 0.30596891143880434,
+          "selection_score": 0.47588152374662596
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 31,
+            "class_weight": "balanced"
+          },
+          "overall_ap": 0.6526899833021889,
+          "currently_clean_ap": 0.3128835900639455,
+          "selection_score": 0.4827867866830672
+        }
+      ]
+    },
+    {
+      "trainer_sha256": "42b71e94ac3619e269966526ec17408d82c0f62c7baef4d797476923d8369fc6",
+      "training_families": [
+        "apache/commons-lang",
+        "axios/axios",
+        "clap-rs/clap",
+        "django/django",
+        "encode/httpx",
+        "etcd-io/etcd",
+        "expressjs/express",
+        "gin-gonic/gin",
+        "go-chi/chi",
+        "google/gson",
+        "hashicorp/consul",
+        "junit-team/junit4",
+        "koajs/koa",
+        "labstack/echo",
+        "mockito/mockito",
+        "netty/netty",
+        "nodejs/node",
+        "nushell/nushell",
+        "pallets/click",
+        "prometheus/prometheus",
+        "psf/requests",
+        "puma/puma",
+        "rack/rack",
+        "rails/rails",
+        "reduxjs/redux",
+        "rubocop/rubocop",
+        "scikit-learn/scikit-learn",
+        "sharkdp/fd",
+        "sinatra/sinatra",
+        "spf13/cobra",
+        "tokio-rs/axum",
+        "webpack/webpack"
+      ],
+      "validation_families": [
+        "discourse/discourse",
+        "matplotlib/matplotlib",
+        "pytest-dev/pytest",
+        "serde-rs/serde",
+        "sidekiq/sidekiq",
+        "vitejs/vite"
+      ],
+      "parameters": {
+        "max_leaf_nodes": 7,
+        "class_weight": null
+      },
+      "thresholds": {
+        "balanced": 0.2671440678239293,
+        "precision": 0.6230373861582766
+      },
+      "selection": [
+        {
+          "parameters": {
+            "max_leaf_nodes": 7,
+            "class_weight": null
+          },
+          "overall_ap": 0.6596467545010712,
+          "currently_clean_ap": 0.3358969667459455,
+          "selection_score": 0.49777186062350837
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 7,
+            "class_weight": "balanced"
+          },
+          "overall_ap": 0.6585714790177009,
+          "currently_clean_ap": 0.33425818744003605,
+          "selection_score": 0.4964148332288685
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 31,
+            "class_weight": null
+          },
+          "overall_ap": 0.6479742455847514,
+          "currently_clean_ap": 0.32160217287085063,
+          "selection_score": 0.48478820922780097
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 31,
+            "class_weight": "balanced"
+          },
+          "overall_ap": 0.6445781976731616,
+          "currently_clean_ap": 0.31844852226434484,
+          "selection_score": 0.4815133599687532
+        }
+      ]
+    },
+    {
+      "trainer_sha256": "42b71e94ac3619e269966526ec17408d82c0f62c7baef4d797476923d8369fc6",
+      "training_families": [
+        "apache/commons-lang",
+        "axios/axios",
+        "clap-rs/clap",
+        "discourse/discourse",
+        "django/django",
+        "expressjs/express",
+        "gin-gonic/gin",
+        "hashicorp/consul",
+        "junit-team/junit4",
+        "labstack/echo",
+        "matplotlib/matplotlib",
+        "netty/netty",
+        "nodejs/node",
+        "nushell/nushell",
+        "prometheus/prometheus",
+        "puma/puma",
+        "pytest-dev/pytest",
+        "rack/rack",
+        "rails/rails",
+        "reduxjs/redux",
+        "rubocop/rubocop",
+        "scikit-learn/scikit-learn",
+        "serde-rs/serde",
+        "sidekiq/sidekiq",
+        "sinatra/sinatra",
+        "spf13/cobra",
+        "tokio-rs/axum",
+        "vitejs/vite"
+      ],
+      "validation_families": [
+        "encode/httpx",
+        "etcd-io/etcd",
+        "go-chi/chi",
+        "google/gson",
+        "koajs/koa",
+        "mockito/mockito",
+        "pallets/click",
+        "psf/requests",
+        "sharkdp/fd",
+        "webpack/webpack"
+      ],
+      "parameters": {
+        "max_leaf_nodes": 7,
+        "class_weight": null
+      },
+      "thresholds": {
+        "balanced": 0.366977986620935,
+        "precision": 0.5898797733588926
+      },
+      "selection": [
+        {
+          "parameters": {
+            "max_leaf_nodes": 7,
+            "class_weight": null
+          },
+          "overall_ap": 0.6709039668150343,
+          "currently_clean_ap": 0.31394204973445294,
+          "selection_score": 0.4924230082747436
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 7,
+            "class_weight": "balanced"
+          },
+          "overall_ap": 0.6664345881326826,
+          "currently_clean_ap": 0.3085779756469777,
+          "selection_score": 0.48750628188983014
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 31,
+            "class_weight": null
+          },
+          "overall_ap": 0.6602072402146804,
+          "currently_clean_ap": 0.2980659347968365,
+          "selection_score": 0.47913658750575844
+        },
+        {
+          "parameters": {
+            "max_leaf_nodes": 31,
+            "class_weight": "balanced"
+          },
+          "overall_ap": 0.6622335896621194,
+          "currently_clean_ap": 0.29586562525224425,
+          "selection_score": 0.47904960745718184
+        }
+      ]
+    }
+  ]
+}

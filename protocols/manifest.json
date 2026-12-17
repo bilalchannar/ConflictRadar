@@ -1,0 +1,50 @@
+{
+  "repositories": [
+    {
+      "repository": "containerd/containerd",
+      "language_group": "Go",
+      "url": "https://github.com/containerd/containerd.git",
+      "provisional_split": "fresh_test",
+      "started_at": "2026-11-02T14:46:36.921388+00:00",
+      "status": "ready",
+      "clone_path": "repositories\\containerd__containerd.git",
+      "head": "aa842fb89bdfd8a7ce865d3eec3ec7576b62562a",
+      "refs": 371,
+      "commits": 23018,
+      "two_parent_merge_candidates": 9409,
+      "octopus_merges_excluded": 0,
+      "head_files": 6759,
+      "bytes_on_disk": 152922947,
+      "license_files": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "full_history": true,
+      "connectivity_check": "passed",
+      "finished_at": "2026-11-02T14:50:16.598128+00:00"
+    },
+    {
+      "repository": "jenkinsci/jenkins",
+      "language_group": "Java-JVM",
+      "url": "https://github.com/jenkinsci/jenkins.git",
+      "provisional_split": "fresh_test",
+      "started_at": "2026-11-02T14:50:17.608049+00:00",
+      "status": "ready",
+      "clone_path": "repositories\\jenkinsci__jenkins.git",
+      "head": "8a3b9ace5ddffc5dc3fbba837fb1970a528c34ef",
+      "refs": 2013,
+      "commits": 41167,
+      "two_parent_merge_candidates": 5770,
+      "octopus_merges_excluded": 2,
+      "head_files": 12472,
+      "bytes_on_disk": 194221175,
+      "license_files": [
+        "LICENSE.txt",
+        "licenseCompleter.groovy"
+      ],
+      "full_history": true,
+      "connectivity_check": "passed",
+      "finished_at": "2026-11-02T14:57:16.106485+00:00"
+    }
+  ]
+}
