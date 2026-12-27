@@ -104,6 +104,8 @@ test("ATC-15 - branch selection prevents duplicates and validates thresholds", a
 });
 
 test("ATC-16 - actual branch prediction details retain score, threshold and links", async ({ page }, testInfo) => {
+  // Finding a branch pair and running the real predictor can together exceed the default limit.
+  test.setTimeout(180000);
   await page.goto("/");
   const repositoryId = "httpx";
   const repository = settings.repositories[repositoryId];
@@ -124,12 +126,18 @@ test("ATC-16 - actual branch prediction details retain score, threshold and link
   await page.getByRole("button", { name: "Run analysis" }).click();
 
   const dialog = page.locator(".detail-dialog[open]");
-  await expect(dialog).toBeVisible();
+  // The API allows a prediction 60 seconds (PREDICTION_TIMEOUT_MS).
+  await expect(dialog).toBeVisible({ timeout: 60000 });
   await expect(dialog.getByText("Uncalibrated model score", { exact: true })).toBeVisible();
   await expect(dialog.getByText(repository.fullName, { exact: true })).toBeVisible();
   await expect(dialog.getByText("0.4000", { exact: false }).first()).toBeVisible();
-  await expect(dialog.getByText("1.0", { exact: false }).first()).toBeVisible();
-  await expect(dialog.locator(".feature-item")).toHaveCount(25);
+  await expect(dialog.getByText("4.0.0", { exact: false }).first()).toBeVisible();
+  await expect(dialog.getByText("Calibrated conflict probability", { exact: true })).toBeVisible();
+  await expect(dialog.locator(".feature-item")).toHaveCount(130);
+  const historyGroup = dialog.locator("details.analysis-feature-group").filter({ hasText: "Merge history" });
+  await expect(historyGroup.locator(".feature-item").first()).toBeHidden();
+  await historyGroup.locator("summary").click();
+  await expect(historyGroup.locator(".feature-item").first()).toBeVisible();
   await expect(dialog.getByText(/Shared files \(changed on both branches\)/)).toBeVisible();
 
   const browserScore = (await dialog.locator(".detail-score strong").innerText()).trim();

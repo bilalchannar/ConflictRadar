@@ -72,6 +72,69 @@ function EvidenceComparison({ analysis }) {
   );
 }
 
+function FeatureRows({ features, values }) {
+  return (
+    <div className="feature-list">
+      {features.map((feature) => (
+        <div className="feature-item" key={feature.name}>
+          <span className="feature-copy">
+            <span className="feature-name">{feature.label}</span>
+            <small title={feature.description}>{feature.description}</small>
+          </span>
+          <span className="feature-value">{formatFeature(values[feature.name])}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function FeatureValues({ analysis, featureGroups }) {
+  const original = analysis.features || {};
+  // Results saved before v4 have no extended_features, so their v4 groups are left out.
+  const values = { ...analysis.extended_features, ...original };
+  const groups = featureGroups
+    .map((group) => ({
+      ...group,
+      features: group.features.filter((feature) => Object.hasOwn(values, feature.name)),
+    }))
+    .filter((group) => group.features.length > 0);
+
+  return (
+    <>
+      <span className="detail-meta-label">Extracted features · {Object.keys(values).length}</span>
+      {groups.length ? (
+        <div aria-label="Prediction feature values" className="analysis-feature-groups">
+          {groups.map((group) =>
+            Object.hasOwn(original, group.features[0].name) ? (
+              <div className="analysis-feature-group" key={group.id}>
+                <h4>{group.label}</h4>
+                <FeatureRows features={group.features} values={values} />
+              </div>
+            ) : (
+              <details className="model-feature-group analysis-feature-group" key={group.id}>
+                <summary>
+                  <span>{group.label}</span>
+                  <small>{group.features.length} features</small>
+                </summary>
+                <FeatureRows features={group.features} values={values} />
+              </details>
+            ),
+          )}
+        </div>
+      ) : (
+        <div aria-label="Prediction feature values" className="feature-list" style={{ marginTop: 9 }}>
+          {Object.entries(values).map(([name, value]) => (
+            <div className="feature-item" key={name}>
+              <span className="feature-name" title={name}>{name.replaceAll("_", " ")}</span>
+              <span className="feature-value">{formatFeature(value)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 export function AnalysisDetails({ state, onRetry, onClose, thresholds, featureGroups = [] }) {
   const dialogRef = useRef(null);
   const closeTimerRef = useRef(null);
@@ -235,6 +298,14 @@ export function AnalysisDetails({ state, onRetry, onClose, thresholds, featureGr
                   {state.data.threshold_source === "custom" ? "Custom" : "Model default"}
                 </span>
               </div>
+              {Number.isFinite(state.data.calibrated_probability) ? (
+                <div className="detail-meta-item">
+                  <span className="detail-meta-label">Calibrated conflict probability</span>
+                  <span className="detail-meta-value">
+                    {(state.data.calibrated_probability * 100).toFixed(1)}% · not used for the decision
+                  </span>
+                </div>
+              ) : null}
               <div className="detail-meta-item">
                 <span className="detail-meta-label">Model version / operating point</span>
                 <span className="detail-meta-value">
@@ -286,36 +357,7 @@ export function AnalysisDetails({ state, onRetry, onClose, thresholds, featureGr
           </div>
 
           <div>
-            <span className="detail-meta-label">Extracted features</span>
-            {featureGroups.length ? (
-              <div aria-label="Prediction feature values" className="analysis-feature-groups">
-                {featureGroups.map((group) => (
-                  <div className="analysis-feature-group" key={group.id}>
-                    <h4>{group.label}</h4>
-                    <div className="feature-list">
-                      {group.features.filter((feature) => Object.hasOwn(state.data.features || {}, feature.name)).map((feature) => (
-                        <div className="feature-item" key={feature.name}>
-                          <span className="feature-copy">
-                            <span className="feature-name">{feature.label}</span>
-                            <small title={feature.description}>{feature.description}</small>
-                          </span>
-                          <span className="feature-value">{formatFeature(state.data.features[feature.name])}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div aria-label="Prediction feature values" className="feature-list" style={{ marginTop: 9 }}>
-                {Object.entries(state.data.features || {}).map(([name, value]) => (
-                  <div className="feature-item" key={name}>
-                    <span className="feature-name" title={name}>{name.replaceAll("_", " ")}</span>
-                    <span className="feature-value">{formatFeature(value)}</span>
-                  </div>
-                ))}
-              </div>
-            )}
+            <FeatureValues analysis={state.data} featureGroups={featureGroups} />
           </div>
         </div>
       )}
