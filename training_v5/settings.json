@@ -1,0 +1,2 @@
+{"left_out": [], "weight_other_snapshots": 0.5, "weight_pull_request_merges": 0.5, "hide_open_work": 0.0, "cv_models": 1,
+ "trees": {"max_iter": 250, "learning_rate": 0.05, "max_leaf_nodes": 12, "min_samples_leaf": 60, "l2_regularization": 10, "max_features": 0.15}}

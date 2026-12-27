@@ -1,0 +1,47 @@
+{
+ "frozen_at": "2026-12-27T15:38:09+00:00",
+ "note": "Written before any sealed v5 row was scored. The model, its settings and the scoring script do not change after this point.",
+ "model_id": "abac338f4ada20f5",
+ "model_sha256": "be20a443c79eed74e8a9b0c1873c809d543719aa254f0b5980a3f4bc28fc772a",
+ "v4_model_sha256": "20f38ff68ceee3103f1f8266bb940e03f6efaafd966f42a9344a87c9bed80c7f",
+ "development_table_sha256": "bac36c25ffdc50e49d5d20574fc0b3f7c25960afc1c2917a87591c054c2c8773",
+ "source_sha256_with_unix_line_ends": {
+  "engine.py": "7b38f16cbaa9d455b412dbda22b08d8ec08ce2c080c4da575deec0ce1d34b0fa",
+  "engine_v4.py": "dfd394f36dba0785cdc0e3057857c57e2f86292492299e1f1b9e2daf023b6871",
+  "engine_v5.py": "0ca921790cfb5d0fd4ecffb5215f18b92eb8ac38e72729f5c9680fc6ac2a7a93",
+  "train_v5.py": "e4252b10c5a0e010267197f912f8df614b79eba067768b4d98a305a008518b46",
+  "evaluate_v5.py": "9ad4564c8fddab3fdb6272655deadaccc58e04cacadbd7e85327b23f163c7edd",
+  "settings.json": "2164683c48ee37394bb7001ea01616b90ce3f07fd311c3033d3154b41d379846",
+  "operating_settings.json": "ae1a937d2ad389cfb4911aebc4ee8ed2558a9b5eeb2a3ed1c87641af42be459f"
+ },
+ "cross_validation_on_development_owners": {
+  "pairs": 22025,
+  "conflicts": 5265,
+  "owners": 97,
+  "average_precision": 0.7770516606054527,
+  "average_precision_clean_today": 0.5655893149825475,
+  "without_memory": 0.769665413491608,
+  "without_memory_clean_today": 0.5583362858324191
+ },
+ "operating_settings": {
+  "calibration": [
+   1.050535850139746,
+   0.0077770876246058135
+  ],
+  "thresholds": {
+   "balanced": 0.35126599902221595,
+   "precision": 0.5936628032856551
+  },
+  "risk_limits": [
+   0.23117982883474758,
+   0.512210209573656
+  ]
+ },
+ "development_repositories_left_out": {
+  "names": [
+   "bitcoin/bitcoin",
+   "git/git"
+  ],
+  "reason": "Working out their signals took too long on this laptop. Decided for time only, before any result with their v5 signals was seen."
+ }
+}
