@@ -13,3 +13,5 @@ frontend/.env.*.local
 repositories/github/
 .DS_Store
 Thumbs.db
+training_v4/output/
+training_v5/output/

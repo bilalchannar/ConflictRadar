@@ -151,6 +151,7 @@ Use DBeaver or another PostgreSQL client with the same host, port, database, use
 - Default balanced threshold: approximately `0.312`. Precision operating-point threshold: approximately `0.641`.
 - Thresholds change the score classification cutoff; they do not change the underlying model score.
 - Held-out results: F1 `0.625` on the original benchmark (v3: `0.575`) and `0.710` on a new sealed set of 2,715 merges from 10 repositories (v3: `0.701`). Full results, uncertainty and limits are in `evaluation/BENCHMARK.md`.
+- A v5 candidate was tested on 22 further unseen repositories in December 2026. It did not pass its pre-registered rule, so v4 stays active. The candidate and its results are in `training_v5/`.
 - Treat it as an advisory warning, not an automatic merge blocker.
 - Labels come from native Git merge replays, not independently verified developer outcomes.
 - `snapshot_conflict` (the observed trial-merge result) is one of the model's input features. A live trial merge is therefore not independent evidence of model performance.

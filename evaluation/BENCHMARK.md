@@ -1,6 +1,130 @@
-# ConflictRadar v4: what changed and how well it works
+# ConflictRadar models: v3, v4 and v5
 
-v4 predicts whether two diverged branches will conflict **when they are eventually merged**, looking only at what was known halfway through the source branch's life.
+**The app uses v4.** A v5 candidate was built and tested in December 2026. It ranked pairs better overall, but it did not pass the rule that was written down before the test, so it was not adopted.
+
+All three models predict whether two diverged branches will conflict **when they are eventually merged**, looking only at what was known halfway through the source branch's life.
+
+## v3, v4 and v5 on 22 repositories nobody had used before
+
+4,188 merges, 1,235 conflicts, 22 repositories from 22 owners that were never used in v1 to v4. Balanced setting, 50% snapshots.
+
+| Pairs | Model | Precision | Recall | F1 | ROC-AUC | Average precision | False alarms | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| All (4,188) | v3 | 0.632 | 0.746 | 0.684 | 0.853 | 0.717 | 536 | 314 |
+| | **v4 (active)** | 0.614 | 0.797 | 0.693 | 0.878 | 0.753 | 619 | 251 |
+| | v5 candidate | 0.663 | 0.777 | 0.716 | 0.889 | 0.776 | 487 | 275 |
+| Merge cleanly today (3,226, of which 551 conflict later) | v3 | 0.439 | 0.459 | 0.449 | 0.772 | 0.408 | 323 | 298 |
+| | **v4 (active)** | 0.418 | 0.570 | 0.482 | 0.809 | 0.441 | 438 | 237 |
+| | v5 candidate | 0.477 | 0.534 | 0.504 | 0.829 | 0.452 | 322 | 257 |
+
+For comparison, simple rules on all pairs: "a file was changed on both sides" F1 0.605, "the same lines were changed" F1 0.629, "Git reports a conflict today" F1 0.623. The last rule finds none of the 551 later conflicts.
+
+### Why v5 was not adopted
+
+The rule in `protocol_v5.json` was committed before any new repository was cloned: v5 replaces v4 only if the 95% interval of the gain in average precision is above zero on **both** groups, and F1 is not lower.
+
+| Check | Result | Passed |
+|---|---|---|
+| Gain on all pairs | +0.023 (+0.008 to +0.038) | yes |
+| Gain on pairs that merge cleanly today | +0.012 (**-0.024** to +0.045) | **no** |
+| F1 not lower, all pairs | 0.716 against 0.693 | yes |
+| F1 not lower, clean today | 0.504 against 0.482 | yes |
+
+The early warning on currently clean pairs is the reason this project exists, and there the gain may be zero. v5 also needs more time and more moving parts. The rule was not changed after seeing the result, and the test was not repeated with other settings.
+
+### What this test says about v4
+
+- v4 beats v3 again on new repositories: average precision +0.036 (+0.020 to +0.055) on all pairs and +0.033 (+0.001 to +0.052) on clean pairs. v3 was added after the v5 decision, for reference only.
+- v4's `calibrated_probability` matched reality on repositories it had never seen: 30.0% predicted on average, 29.5% observed.
+
+| Predicted by v4 | Pairs | Average prediction | Really conflicted |
+|---|---:|---:|---:|
+| 0 to 5% | 1,280 | 2.4% | 2.9% |
+| 5 to 10% | 431 | 7.1% | 9.0% |
+| 10 to 20% | 466 | 14.7% | 16.3% |
+| 20 to 40% | 668 | 29.3% | 26.5% |
+| 40 to 60% | 451 | 49.0% | 46.1% |
+| 60 to 80% | 400 | 71.7% | 68.5% |
+| 80 to 100% | 492 | 86.5% | 86.2% |
+
+On clean pairs above 60% v4 is too sure of itself: 67% predicted, 57% observed (131 pairs).
+
+### Cross-validation promised more than the test delivered
+
+| Average precision | v4 | v5 | Gain |
+|---|---:|---:|---:|
+| Cross-validation, all pairs (22,025 pairs, 97 owners) | 0.742 | 0.776 | +0.034 |
+| Cross-validation, clean today | 0.484 | 0.564 | **+0.081** |
+| Sealed test, all pairs | 0.753 | 0.776 | +0.023 |
+| Sealed test, clean today | 0.441 | 0.452 | **+0.012** |
+
+- Chance alone does not explain it. Of 2,000 random draws of 22 development owners, only 0.1% showed a gain this small.
+- No fault was found in the sealed data: none of the 271 signals differed clearly between development and sealed repositories, and all 22 repositories were complete.
+- The most likely reason is that dozens of design choices were made on the same development owners, which makes cross-validation optimistic even when every fold is separated by owner. This was not proven.
+- v5 was better on clean pairs in 9 repositories and worse in 11 (one tie, one without conflicts). The clearest gains were in large ones (pip, minikube, yii2), the losses mostly in small ones (activeadmin, guzzle, phoenix, video.js).
+
+## What was examined for v5
+
+| Aspect | Finding |
+|---|---|
+| Problem definition | Kept. "Will these branches conflict when merged?" is useful mainly for pairs that are clean today, so that group became a test condition of its own. |
+| Data | 31 new development repositories were added (101 used in total). Two methods of replaying merges agree on 99.2% of the labels. Merges made inside pull requests helped as extra training rows. Squash and rebase merges leave no two branches to replay, so they remain uncovered. |
+| Features | 141 new signals: how the same two lines merged before, how the repository's own merges ended, who works where, files that change together, and trial merges against other open pull requests. The repository's own history mattered most (without it, average precision on clean pairs fell from 0.551 to 0.522 in an early check on 60 owners). |
+| Modelling | Boosted trees stayed best. A file-level model, a neural network, a linear partner and other tree settings gave no gain. |
+| Learning from each repository | Correcting the score with the last 50 finished merges gave a small gain (+0.007 in cross-validation, +0.006 in the test). |
+| Error analysis | In a sample of 195 later conflicts, the source branch had touched the conflicting file at the halfway point in 38% of the cases. In the rest, the edit that causes the conflict did not exist yet on that side. |
+| Decisions | v5 had risk levels low, uncertain and high. In the test, "low" pairs conflicted in 7.5% of the cases instead of the intended 5%, "high" pairs in 73.6% instead of 75%. |
+| Evaluation | Owners kept apart, model frozen by hash, one sealed test, whole owners resampled. A leak check that hid other people's work of the last day changed little (0.707 to 0.702). |
+| Explainability | v5 can name reasons in plain sentences, with the effect of each on the score. This is kept with the candidate, not in the app. |
+| Robustness | If v5 cannot read a repository in time, v4 answers and says so. Tested. |
+| Speed | v4 answers in 5 to 13 seconds on rails, moby and pandas. On nodejs/node it took 80 seconds the first time and 39 the second, so the app's 60 second limit can be hit. v5 needed 12 to 66 seconds on five very large repositories, and 168 on nodejs/node the first time (measured while another job was running). |
+
+### Tried and dropped
+
+- File-level model that scores each file and combines the results: no gain on 60 owners.
+- Neural network, linear partner model, other tree sizes: no gain.
+- Richer models learned per repository: no gain over the simple correction.
+- A model trained only on repositories with pull request data: worse than v4 on an ordinary clone. Fixed by also training on rows without that data.
+- `bitcoin/bitcoin` and `git/git` were left out of v5 training because working out their signals took too long on the laptop. This was decided before any result with their v5 signals was seen.
+
+### What limits any model here
+
+Many later conflicts come from edits nobody has made yet at prediction time. A model can estimate how likely they are, but it cannot see them. More signals about the past brought large gains in cross-validation and little on new repositories. The next real step is different data: teams that record what happened after each warning, and squash or rebase workflows.
+
+## Is it production ready?
+
+**Yes as an advisory warning in a pilot. No as an automatic gate.**
+
+| Use | Verdict |
+|---|---|
+| Sort open branches by risk so that a person looks at the riskiest first | Safe |
+| Show `calibrated_probability` as a rough chance of a conflict | Safe for open-source style repositories with merge commits |
+| Suggest an early sync with the target branch | Safe, a wrong alarm costs little |
+| Block or approve merges automatically | Unsafe: on currently clean pairs about 6 in 10 alerts are false and 4 in 10 later conflicts are missed |
+| Treat a low score as proof that a merge will be clean | Unsafe |
+| Judge developers or teams | Unsafe, never tested for this |
+| Squash or rebase workflows, private company repositories | Unknown, no evidence |
+
+Missing evidence: a pilot with real teams, private repositories, squash and rebase workflows, meaning conflicts (code that merges but breaks), and behaviour over time.
+
+### Running it over time
+
+- **Watch:** save each score and what happened at the merge. Compare the average `calibrated_probability` with the real conflict rate every 200 finished merges.
+- **Drift:** if the two differ by more than 10 percentage points, or average precision falls below that of the "same lines" rule, stop trusting the score for that repository.
+- **Retrain:** add the new repositories to the development table, run the training script, and test once on owners nobody has used. The 22 repositories above are now used and cannot serve as a sealed test again.
+- **Go back:** v3 is kept in `model/v3/`; the steps are in the main README.
+
+None of this monitoring is built into the app yet.
+
+## Reproduce
+
+- `python training_v4/train_v4.py` rebuilds the active model and prints its two original test results.
+- `python training_v5/reproduce.py` rebuilds the v5 candidate and repeats the comparison above. With `--score` it only scores.
+- Full results: `v5_sealed_evaluation.json`. Rule and repository list: `protocol_v5.json`. Hashes recorded before the test: `frozen_model_v5.json`.
+
+---
+
+# The earlier v4 report
 
 ## Result in one table
 
