@@ -16,14 +16,14 @@ function cleanGitEnvironment() {
   return env;
 }
 
-async function runGit(args, timeout = 10000) {
+async function runGit(args, timeout = 10000, maxBuffer = 1024 * 1024) {
   try {
     const { stdout } = await execFileAsync("git", args, {
       encoding: "utf8",
       env: cleanGitEnvironment(),
       timeout,
       windowsHide: true,
-      maxBuffer: 1024 * 1024,
+      maxBuffer,
     });
     return stdout.trim();
   } catch (error) {
@@ -121,6 +121,46 @@ async function listBranches(repository) {
   });
 }
 
+// Reads the whole commit graph once. Starting a merge-base process per pair took
+// longer than the dashboard's request timeout on repositories with many branches.
+async function findDivergedPairs(repository, branches) {
+  const output = await runGit(
+    ["--git-dir", repository.path, "rev-list", "--topo-order", "--parents", "--branches"],
+    10000,
+    256 * 1024 * 1024,
+  );
+
+  // For each commit, a bit set of the branches that contain it. Children are listed
+  // before their parents, so a commit's set is complete by the time it is read.
+  const containedIn = new Map();
+  const add = (sha, bits) => containedIn.set(sha, (containedIn.get(sha) || 0n) | bits);
+  branches.forEach((branch, index) => add(branch.commit_sha, 1n << BigInt(index)));
+  const roots = [];
+  for (const line of output.split(/\r?\n/)) {
+    const [sha, ...parents] = line.split(" ");
+    const bits = containedIn.get(sha) || 0n;
+    for (const parent of parents) add(parent, bits);
+    if (parents.length === 0) roots.push(bits);
+  }
+
+  const pairs = [];
+  for (let first = 0; first < branches.length; first += 1) {
+    for (let second = first + 1; second < branches.length; second += 1) {
+      const bitA = 1n << BigInt(first);
+      const bitB = 1n << BigInt(second);
+      // If one branch contains the other's tip, that other branch has no unique work.
+      const oneContainsOther =
+        (containedIn.get(branches[first].commit_sha) & bitB) !== 0n ||
+        (containedIn.get(branches[second].commit_sha) & bitA) !== 0n;
+      const shareHistory = roots.some((bits) => (bits & bitA) !== 0n && (bits & bitB) !== 0n);
+      if (!oneContainsOther && shareHistory) {
+        pairs.push([branches[first].name, branches[second].name]);
+      }
+    }
+  }
+  return pairs;
+}
+
 async function getCompatibleBranchPairs(repository, branches) {
   const cacheKey = branches
     .map((branch) => `${branch.name}\0${branch.commit_sha}`)
@@ -128,49 +168,7 @@ async function getCompatibleBranchPairs(repository, branches) {
   const cached = branchPairCache.get(repository.repositoryId);
   if (cached?.key === cacheKey) return cached.pairs;
 
-  const candidates = [];
-  for (let first = 0; first < branches.length; first += 1) {
-    for (let second = first + 1; second < branches.length; second += 1) {
-      candidates.push([branches[first], branches[second]]);
-    }
-  }
-
-  const pairs = [];
-  const concurrency = 8;
-  for (let index = 0; index < candidates.length; index += concurrency) {
-    const batch = await Promise.all(
-      candidates.slice(index, index + concurrency).map(async ([branchA, branchB]) => {
-        try {
-          const result = await execFileAsync(
-            "git",
-            ["--git-dir", repository.path, "merge-base", branchA.commit_sha, branchB.commit_sha],
-            {
-              encoding: "utf8",
-              env: cleanGitEnvironment(),
-              timeout: 10000,
-              windowsHide: true,
-              maxBuffer: 1024 * 1024,
-            },
-          );
-          const mergeBase = result.stdout.trim();
-          // If the base is either tip, that branch has no unique work.
-          return mergeBase && mergeBase !== branchA.commit_sha && mergeBase !== branchB.commit_sha
-            ? [branchA.name, branchB.name]
-            : null;
-        } catch (error) {
-          if (error.code === 1) return null;
-          throw new ApiError(
-            503,
-            "repository_unavailable",
-            "Could not inspect branch ancestry in the configured Git repository.",
-            error,
-          );
-        }
-      }),
-    );
-    pairs.push(...batch.filter(Boolean));
-  }
-
+  const pairs = await findDivergedPairs(repository, branches);
   branchPairCache.set(repository.repositoryId, { key: cacheKey, pairs });
   return pairs;
 }
