@@ -115,7 +115,534 @@
     "target_final"
   ],
   "not_implemented": [
-    "prior conflict frequency",
     "merge-order proximity"
+  ],
+  "extended_version": "4.0.0",
+  "extended_features": [
+    {
+      "name": "min_hunk_gap",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Smallest number of unchanged lines between an edit on one side and an edit on the other in the same file; 100000 when no shared text edits."
+    },
+    {
+      "name": "files_gap_le_3",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files whose closest edits are at most 3 lines apart."
+    },
+    {
+      "name": "files_gap_le_20",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files whose closest edits are at most 20 lines apart."
+    },
+    {
+      "name": "files_gap_le_100",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files whose closest edits are at most 100 lines apart."
+    },
+    {
+      "name": "hunks_a",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Edit sections on the target side."
+    },
+    {
+      "name": "hunks_b",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Edit sections on the source side."
+    },
+    {
+      "name": "shared_hunks_a",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Target edit sections inside shared files."
+    },
+    {
+      "name": "shared_hunks_b",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Source edit sections inside shared files."
+    },
+    {
+      "name": "shared_share_of_b",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files also changed on the target."
+    },
+    {
+      "name": "shared_share_of_a",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of target-changed files also changed on the source."
+    },
+    {
+      "name": "shared_dirs",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Folders changed on both sides."
+    },
+    {
+      "name": "dir_share_of_b",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed folders also changed on the target."
+    },
+    {
+      "name": "b_files_in_active_dirs",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files whose folder the target also changed."
+    },
+    {
+      "name": "b_kind_changelog",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files that are changelog or release notes."
+    },
+    {
+      "name": "shared_kind_changelog",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files that are changelog or release notes."
+    },
+    {
+      "name": "b_kind_lock",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files that are dependency lock files."
+    },
+    {
+      "name": "shared_kind_lock",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files that are dependency lock files."
+    },
+    {
+      "name": "b_kind_manifest",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files that are package manifests or version files."
+    },
+    {
+      "name": "shared_kind_manifest",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files that are package manifests or version files."
+    },
+    {
+      "name": "b_kind_generated",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files that are generated or vendored files."
+    },
+    {
+      "name": "shared_kind_generated",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files that are generated or vendored files."
+    },
+    {
+      "name": "b_kind_test",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files that are tests."
+    },
+    {
+      "name": "shared_kind_test",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files that are tests."
+    },
+    {
+      "name": "b_kind_doc",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files that are documentation."
+    },
+    {
+      "name": "shared_kind_doc",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files that are documentation."
+    },
+    {
+      "name": "b_kind_config",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files that are configuration."
+    },
+    {
+      "name": "shared_kind_config",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files that are configuration."
+    },
+    {
+      "name": "b_kind_code",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files that are source code."
+    },
+    {
+      "name": "shared_kind_code",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files that are source code."
+    },
+    {
+      "name": "b_kind_other",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Share of source-changed files that are anything else."
+    },
+    {
+      "name": "shared_kind_other",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files that are anything else."
+    },
+    {
+      "name": "a_has_changelog",
+      "group": "Edit proximity and file kinds",
+      "meaning": "1 if the target side changes changelog or release notes."
+    },
+    {
+      "name": "b_has_changelog",
+      "group": "Edit proximity and file kinds",
+      "meaning": "1 if the source side changes changelog or release notes."
+    },
+    {
+      "name": "a_has_lock",
+      "group": "Edit proximity and file kinds",
+      "meaning": "1 if the target side changes dependency lock files."
+    },
+    {
+      "name": "b_has_lock",
+      "group": "Edit proximity and file kinds",
+      "meaning": "1 if the source side changes dependency lock files."
+    },
+    {
+      "name": "a_has_manifest",
+      "group": "Edit proximity and file kinds",
+      "meaning": "1 if the target side changes package manifests or version files."
+    },
+    {
+      "name": "b_has_manifest",
+      "group": "Edit proximity and file kinds",
+      "meaning": "1 if the source side changes package manifests or version files."
+    },
+    {
+      "name": "a_has_generated",
+      "group": "Edit proximity and file kinds",
+      "meaning": "1 if the target side changes generated or vendored files."
+    },
+    {
+      "name": "b_has_generated",
+      "group": "Edit proximity and file kinds",
+      "meaning": "1 if the source side changes generated or vendored files."
+    },
+    {
+      "name": "conflicted_now",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Files conflicting in the trial merge right now."
+    },
+    {
+      "name": "conflicted_now_code",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Code or test files conflicting now."
+    },
+    {
+      "name": "conflicted_now_trivial",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Changelog, lock or manifest files conflicting now."
+    },
+    {
+      "name": "conflicted_now_share",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Files conflicting now divided by source-changed files."
+    },
+    {
+      "name": "shared_not_conflicted",
+      "group": "Edit proximity and file kinds",
+      "meaning": "Shared files that still merge cleanly."
+    },
+    {
+      "name": "merges_a",
+      "group": "Branch behaviour",
+      "meaning": "Merge commits unique to the target."
+    },
+    {
+      "name": "merges_b",
+      "group": "Branch behaviour",
+      "meaning": "Merge commits unique to the source."
+    },
+    {
+      "name": "idle_hours_a",
+      "group": "Branch behaviour",
+      "meaning": "Hours since the last target commit."
+    },
+    {
+      "name": "idle_hours_b",
+      "group": "Branch behaviour",
+      "meaning": "Hours since the last source commit."
+    },
+    {
+      "name": "idle_share_b",
+      "group": "Branch behaviour",
+      "meaning": "Source idle time as a share of divergence time."
+    },
+    {
+      "name": "b_span_hours",
+      "group": "Branch behaviour",
+      "meaning": "Hours between first and last source commit."
+    },
+    {
+      "name": "a_commits_per_day",
+      "group": "Branch behaviour",
+      "meaning": "Target commits per day since the base."
+    },
+    {
+      "name": "b_commits_per_day",
+      "group": "Branch behaviour",
+      "meaning": "Source commits per day since the base."
+    },
+    {
+      "name": "same_commits",
+      "group": "Branch behaviour",
+      "meaning": "Commits with identical author and author time on both sides (cherry-picks or rebases)."
+    },
+    {
+      "name": "same_commits_share_b",
+      "group": "Branch behaviour",
+      "meaning": "Same, as a share of source commits."
+    },
+    {
+      "name": "b_back_merged",
+      "group": "Branch behaviour",
+      "meaning": "1 if the source has already merged the target in."
+    },
+    {
+      "name": "a_absorbed_b",
+      "group": "Branch behaviour",
+      "meaning": "1 if the base reached the target through a merge, i.e. an earlier part of the branch was already merged."
+    },
+    {
+      "name": "repo_commits_30d",
+      "group": "File activity on the target branch",
+      "meaning": "Commits on the target line in the last 30 days (at most 2000 read)."
+    },
+    {
+      "name": "repo_commits_90d",
+      "group": "File activity on the target branch",
+      "meaning": "Commits on the target line in the last 90 days (at most 2000 read)."
+    },
+    {
+      "name": "repo_commits_365d",
+      "group": "File activity on the target branch",
+      "meaning": "Commits on the target line in the last 365 days (at most 2000 read)."
+    },
+    {
+      "name": "repo_authors_90d",
+      "group": "File activity on the target branch",
+      "meaning": "Distinct authors on the target line in the last 90 days."
+    },
+    {
+      "name": "b_touch_year_sum",
+      "group": "File activity on the target branch",
+      "meaning": "Target commits in the last year touching source-changed files."
+    },
+    {
+      "name": "b_touch_year_max",
+      "group": "File activity on the target branch",
+      "meaning": "Most target commits in the last year on one of the source-changed files."
+    },
+    {
+      "name": "b_touch_90d_sum",
+      "group": "File activity on the target branch",
+      "meaning": "Target commits in the last 90 days touching source-changed files."
+    },
+    {
+      "name": "b_touch_90d_max",
+      "group": "File activity on the target branch",
+      "meaning": "Most target commits in the last 90 days on one of the source-changed files."
+    },
+    {
+      "name": "b_touch_year_mean",
+      "group": "File activity on the target branch",
+      "meaning": "Average target commits in the last year per file among source-changed files."
+    },
+    {
+      "name": "shared_touch_year_sum",
+      "group": "File activity on the target branch",
+      "meaning": "Target commits in the last year touching files changed on both sides."
+    },
+    {
+      "name": "shared_touch_year_max",
+      "group": "File activity on the target branch",
+      "meaning": "Most target commits in the last year on one of the files changed on both sides."
+    },
+    {
+      "name": "shared_touch_90d_sum",
+      "group": "File activity on the target branch",
+      "meaning": "Target commits in the last 90 days touching files changed on both sides."
+    },
+    {
+      "name": "shared_touch_90d_max",
+      "group": "File activity on the target branch",
+      "meaning": "Most target commits in the last 90 days on one of the files changed on both sides."
+    },
+    {
+      "name": "shared_touch_year_mean",
+      "group": "File activity on the target branch",
+      "meaning": "Average target commits in the last year per file among files changed on both sides."
+    },
+    {
+      "name": "b_only_touch_year_sum",
+      "group": "File activity on the target branch",
+      "meaning": "Target commits in the last year touching files changed only on the source."
+    },
+    {
+      "name": "b_only_touch_year_max",
+      "group": "File activity on the target branch",
+      "meaning": "Most target commits in the last year on one of the files changed only on the source."
+    },
+    {
+      "name": "b_only_touch_90d_sum",
+      "group": "File activity on the target branch",
+      "meaning": "Target commits in the last 90 days touching files changed only on the source."
+    },
+    {
+      "name": "b_only_touch_90d_max",
+      "group": "File activity on the target branch",
+      "meaning": "Most target commits in the last 90 days on one of the files changed only on the source."
+    },
+    {
+      "name": "b_only_touch_year_mean",
+      "group": "File activity on the target branch",
+      "meaning": "Average target commits in the last year per file among files changed only on the source."
+    },
+    {
+      "name": "b_file_authors_max",
+      "group": "File activity on the target branch",
+      "meaning": "Most distinct recent authors on any one source-changed file."
+    },
+    {
+      "name": "b_expected_touches",
+      "group": "File activity on the target branch",
+      "meaning": "Expected future target edits to source-changed files at their yearly rate, over as much time again as has passed."
+    },
+    {
+      "name": "b_expected_touch_max",
+      "group": "File activity on the target branch",
+      "meaning": "Same, for the busiest file."
+    },
+    {
+      "name": "b_collision_risk",
+      "group": "File activity on the target branch",
+      "meaning": "Expected future target edits x chance each lands near the source edits, summed over files."
+    },
+    {
+      "name": "b_collision_risk_max",
+      "group": "File activity on the target branch",
+      "meaning": "Same, for the riskiest file."
+    },
+    {
+      "name": "b_mean_file_lines",
+      "group": "File activity on the target branch",
+      "meaning": "Average length of source-changed files."
+    },
+    {
+      "name": "b_existing_files_share",
+      "group": "File activity on the target branch",
+      "meaning": "Share of source-changed files that existed at the base."
+    },
+    {
+      "name": "b_authors_target_commits",
+      "group": "File activity on the target branch",
+      "meaning": "Recent target commits made by the source authors."
+    },
+    {
+      "name": "b_authors_target_share",
+      "group": "File activity on the target branch",
+      "meaning": "Same, as a share of recent target commits."
+    },
+    {
+      "name": "prior_merges",
+      "group": "Merge history of this repo",
+      "meaning": "Earlier merges inspected (at most 200)."
+    },
+    {
+      "name": "prior_diverged_share",
+      "group": "Merge history of this repo",
+      "meaning": "Share of those in which both sides had moved."
+    },
+    {
+      "name": "prior_known",
+      "group": "Merge history of this repo",
+      "meaning": "Earlier diverged merges replayed."
+    },
+    {
+      "name": "prior_conflicts",
+      "group": "Merge history of this repo",
+      "meaning": "How many of those conflicted."
+    },
+    {
+      "name": "prior_conflict_rate",
+      "group": "Merge history of this repo",
+      "meaning": "Smoothed conflict rate of those."
+    },
+    {
+      "name": "prior_conflict_rate_20",
+      "group": "Merge history of this repo",
+      "meaning": "Smoothed conflict rate of the latest 20."
+    },
+    {
+      "name": "prior_conflict_rate_similar",
+      "group": "Merge history of this repo",
+      "meaning": "Conflict rate weighted towards merges open for a similar time."
+    },
+    {
+      "name": "prior_median_hours",
+      "group": "Merge history of this repo",
+      "meaning": "Median time earlier branches were open."
+    },
+    {
+      "name": "prior_longer_share",
+      "group": "Merge history of this repo",
+      "meaning": "Share of earlier branches open longer than this one so far."
+    },
+    {
+      "name": "prior_expected_hours_left",
+      "group": "Merge history of this repo",
+      "meaning": "Expected remaining time open, from earlier branches that got this far."
+    },
+    {
+      "name": "age_vs_median",
+      "group": "Merge history of this repo",
+      "meaning": "Current age divided by the median."
+    },
+    {
+      "name": "b_conflict_files",
+      "group": "Merge history of this repo",
+      "meaning": "Source-changed files that conflicted in earlier merges."
+    },
+    {
+      "name": "b_conflict_file_max",
+      "group": "Merge history of this repo",
+      "meaning": "Most earlier conflicts on one source-changed file."
+    },
+    {
+      "name": "b_conflict_file_sum",
+      "group": "Merge history of this repo",
+      "meaning": "Total earlier conflicts on source-changed files."
+    },
+    {
+      "name": "shared_conflict_file_sum",
+      "group": "Merge history of this repo",
+      "meaning": "Same, for shared files."
+    },
+    {
+      "name": "b_conflict_dir_max",
+      "group": "Merge history of this repo",
+      "meaning": "Most earlier conflicts in one source-changed folder."
+    },
+    {
+      "name": "b_conflict_file_rate",
+      "group": "Merge history of this repo",
+      "meaning": "Highest per-file earlier-conflict rate."
+    },
+    {
+      "name": "b_expected_touches_left",
+      "group": "File activity on the target branch",
+      "meaning": "b_expected_touches rescaled to the expected remaining time."
+    },
+    {
+      "name": "b_collision_risk_left",
+      "group": "File activity on the target branch",
+      "meaning": "b_collision_risk rescaled to the expected remaining time."
+    },
+    {
+      "name": "hot_hunks",
+      "group": "File activity on the target branch",
+      "meaning": "Edits made to source-changed files shortly before the branch point."
+    },
+    {
+      "name": "hot_files_near",
+      "group": "File activity on the target branch",
+      "meaning": "Source-changed files whose edits lie within 5 lines of such an edit."
+    }
   ]
 }

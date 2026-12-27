@@ -155,7 +155,7 @@ export function ModelPerformance({ state, onRetry }) {
               </span>
             </p>
             <p className="evaluation-caveat">
-              The model uses <code>snapshot_conflict</code>—the observed trial-merge result—as one of its 25 inputs.
+              The model uses <code>snapshot_conflict</code>—the observed trial-merge result—as one of its inputs.
               Its live comparison with a trial merge is therefore not independent evidence of predictive value.
             </p>
           </div>

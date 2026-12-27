@@ -1,0 +1,11 @@
+{
+  "model_sha256": "9b2f6276b57749d9ecc9c54f2dc0308fd20d0b5bbbe050b9108732f7b4b54d5f",
+  "schema_sha256": "4a91a0ad80a81cfdfc2d2898d57407b5ef7296cc2b26ffa2e7c110d3f64614cd",
+  "protocol_sha256": "f82fbbc36f5645a044f9a2c70fae87890c4723c25d28043fa84d6c447d32c316",
+  "trainer_sha256": "42b71e94ac3619e269966526ec17408d82c0f62c7baef4d797476923d8369fc6",
+  "thresholds": {
+    "balanced": 0.3268790762894316,
+    "precision": 0.6064933025812974
+  },
+  "note": "Frozen before generation or examination of fresh-test conflict labels."
+}

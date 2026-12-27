@@ -99,7 +99,7 @@ test("ATC-13 - individual analysis retrieval preserves prediction details", asyn
   assert.equal(detail.body.risk_score, result.risk_score);
   assert.equal(detail.body.threshold, result.threshold);
   assert.equal(detail.body.threshold_source, "custom");
-  assert.equal(detail.body.model_version, "1.0.0");
+  assert.equal(detail.body.model_version, "4.0.0");
   assert.match(detail.body.branch_a.commit_sha, /^[0-9a-f]{40}$/);
   assert.match(detail.body.branch_b.commit_sha, /^[0-9a-f]{40}$/);
   assert.deepEqual(detail.body.shared_files, result.shared_files);

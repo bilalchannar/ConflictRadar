@@ -62,6 +62,26 @@ const featureLabels = {
   snapshot_conflict: "Trial merge found a conflict",
 };
 
+// v4 history signals, grouped as described in the feature dictionary.
+function extendedFeatureGroups(dictionary, schema) {
+  const used = new Set(schema.extended_feature_names || []);
+  const groups = new Map();
+  for (const feature of dictionary.extended_features || []) {
+    if (!used.has(feature.name)) continue;
+    if (!groups.has(feature.group)) groups.set(feature.group, []);
+    groups.get(feature.group).push({
+      name: feature.name,
+      label: feature.name.replaceAll("_", " "),
+      description: feature.meaning,
+    });
+  }
+  return [...groups].map(([label, features]) => ({
+    id: label.toLowerCase().replace(/[^a-z]+/g, "-"),
+    label,
+    features,
+  }));
+}
+
 async function readJson(filePath) {
   try {
     return JSON.parse(await fs.readFile(filePath, "utf8"));
@@ -140,8 +160,8 @@ async function getModelPerformance(settings) {
   }
 
   const operatingRows = [
-    performanceRow("balanced", "Model · Balanced", "model", fresh.overall.v3_balanced),
-    performanceRow("precision", "Model · Precision", "model", fresh.overall.v3_precision),
+    performanceRow("balanced", "Model · Balanced", "model", fresh.overall.v4_balanced),
+    performanceRow("precision", "Model · Precision", "model", fresh.overall.v4_precision),
   ];
   const baselineRows = [
     performanceRow("same-files", "Same-files rule", "baseline", fresh.overall.file_overlap),
@@ -151,23 +171,26 @@ async function getModelPerformance(settings) {
 
   return {
     model: {
-      type: "HistGradientBoostingClassifier",
+      type: "Gradient-boosted trees + logistic regression",
       library: "scikit-learn",
-      version: examples.default?.feature_version || "Unavailable",
+      version: schema.model_version || examples.default?.feature_version || "Unavailable",
       status: fresh.status,
-      feature_count: schema.feature_names.length,
+      feature_count: schema.feature_names.length + (schema.extended_feature_names?.length || 0),
       default_operating_point: schema.default_operating_point,
       thresholds: schema.thresholds,
       parameters: development.selected_parameters,
-      feature_groups: featureGroups.map((group) => ({
-        id: group.id,
-        label: group.label,
-        features: group.names.map((name) => ({
-          name,
-          label: featureLabels[name] || name,
-          description: dictionaryByName.get(name).meaning,
+      feature_groups: [
+        ...featureGroups.map((group) => ({
+          id: group.id,
+          label: group.label,
+          features: group.names.map((name) => ({
+            name,
+            label: featureLabels[name] || name,
+            description: dictionaryByName.get(name).meaning,
+          })),
         })),
-      })),
+        ...extendedFeatureGroups(dictionary, schema),
+      ],
     },
     fresh_evaluation: {
       status: fresh.status,

@@ -43,7 +43,7 @@ test("ATC-07 - all four configured repositories expose real branch SHAs", async 
     ["fastapi", "flask", "httpx", "requests"],
   );
   assert.equal(settings.defaultOperatingPoint, "balanced");
-  assert.equal(settings.defaultThreshold, 0.3268790762894316);
+  assert.equal(settings.defaultThreshold, 0.312272859834526);
 
   const expectedRepositories = {
     flask: ["pallets/flask", "https://github.com/pallets/flask"],
@@ -163,7 +163,7 @@ test("ATC-09 - API runs the real predictor for all four repositories and honors 
       assert.equal(result.branch_a.commit_url, pair.branchA.commit_url);
       assert.equal(result.branch_b.commit_url, pair.branchB.commit_url);
       assert.equal(result.operating_point, "balanced");
-      assert.equal(result.model_version, "1.0.0");
+      assert.equal(result.model_version, "4.0.0");
       assert.equal(
         result.threshold,
         selectedThreshold ?? settings.defaultThreshold,

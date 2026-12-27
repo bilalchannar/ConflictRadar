@@ -1,14 +1,10 @@
 {
   "passed": true,
-  "expanded_outcomes": 34269,
-  "linked_expanded_snapshots": 13818,
-  "independent_replays": 60,
-  "recomputed_vectors": 16,
-  "nested_predictions_checked": 7046,
-  "fresh_primary_cases": 2047,
   "family_disjoint": true,
   "model_freeze_hash_verified": true,
-  "default_balanced_verified": true,
-  "model_sha256": "9b2f6276b57749d9ecc9c54f2dc0308fd20d0b5bbbe050b9108732f7b4b54d5f",
-  "note": "Modern Git replay and software checks, not independently documented historical developer outcomes."
+  "model_sha256": "20f38ff68ceee3103f1f8266bb940e03f6efaafd966f42a9344a87c9bed80c7f",
+  "v3_benchmark_reproduced_exactly": true,
+  "original_rows_compared": 412,
+  "live_extractions_matching_training_rows": "24 of 24",
+  "repositories_mined": 92
 }

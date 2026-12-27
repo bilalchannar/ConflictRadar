@@ -89,7 +89,7 @@ test("ATC-15 - branch selection prevents duplicates and validates thresholds", a
   await expect(page.getByRole("button", { name: "Run analysis" })).toBeEnabled();
 
   const threshold = page.getByLabel("Risk threshold");
-  await expect(threshold).toHaveValue("0.3268790762894316");
+  await expect(threshold).toHaveValue("0.312272859834526");
   await threshold.fill("-0.1");
   await expect(page.getByRole("alert").filter({ hasText: /valid number from 0 to 1/i })).toBeVisible();
   await expect(page.getByRole("button", { name: "Run analysis" })).toBeDisabled();
@@ -100,7 +100,7 @@ test("ATC-15 - branch selection prevents duplicates and validates thresholds", a
   await threshold.fill("0.4");
   await expect(threshold).toHaveAttribute("aria-invalid", "false");
   await page.getByRole("button", { name: "Reset to default" }).click();
-  await expect(threshold).toHaveValue("0.3268790762894316");
+  await expect(threshold).toHaveValue("0.312272859834526");
 });
 
 test("ATC-16 - actual branch prediction details retain score, threshold and links", async ({ page }, testInfo) => {

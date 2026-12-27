@@ -1,0 +1,155 @@
+{
+  "default": {
+    "risk_score": 0.10861700672600147,
+    "threshold": 0.3268790762894316,
+    "above_threshold": false,
+    "operating_point": "balanced",
+    "risk_score_kind": "uncalibrated_model_score",
+    "operating_points": {
+      "balanced": {
+        "threshold": 0.3268790762894316,
+        "above_threshold": false
+      },
+      "precision": {
+        "threshold": 0.6064933025812974,
+        "above_threshold": false
+      }
+    },
+    "model_status": "research_candidate",
+    "features": {
+      "files_a": 4,
+      "files_b": 5,
+      "shared_files": 1,
+      "file_jaccard": 0.125,
+      "overlap_hunk_pairs": 0,
+      "line_overlap_files": 0,
+      "net_added_a": 16,
+      "net_deleted_a": 6,
+      "net_added_b": 194,
+      "net_deleted_b": 42,
+      "shared_net_churn": 30,
+      "commits_a": 3,
+      "commits_b": 1,
+      "authors_a": 2,
+      "authors_b": 1,
+      "shared_authors": 0,
+      "author_jaccard": 0.0,
+      "commit_churn_a": 23,
+      "commit_churn_b": 236,
+      "shared_commit_touches": 3,
+      "file_type_count": 3,
+      "binary_files": 0,
+      "divergence_hours": 446.41083333333336,
+      "last_commit_gap_hours": 201.955,
+      "snapshot_conflict": 0
+    },
+    "shared_files": [
+      "axios.d.ts"
+    ],
+    "snapshot_conflict": 0,
+    "observed_at": 1445116090,
+    "feature_version": "1.0.0"
+  },
+  "balanced": {
+    "risk_score": 0.10861700672600147,
+    "threshold": 0.3268790762894316,
+    "above_threshold": false,
+    "operating_point": "balanced",
+    "risk_score_kind": "uncalibrated_model_score",
+    "operating_points": {
+      "balanced": {
+        "threshold": 0.3268790762894316,
+        "above_threshold": false
+      },
+      "precision": {
+        "threshold": 0.6064933025812974,
+        "above_threshold": false
+      }
+    },
+    "model_status": "research_candidate",
+    "features": {
+      "files_a": 4,
+      "files_b": 5,
+      "shared_files": 1,
+      "file_jaccard": 0.125,
+      "overlap_hunk_pairs": 0,
+      "line_overlap_files": 0,
+      "net_added_a": 16,
+      "net_deleted_a": 6,
+      "net_added_b": 194,
+      "net_deleted_b": 42,
+      "shared_net_churn": 30,
+      "commits_a": 3,
+      "commits_b": 1,
+      "authors_a": 2,
+      "authors_b": 1,
+      "shared_authors": 0,
+      "author_jaccard": 0.0,
+      "commit_churn_a": 23,
+      "commit_churn_b": 236,
+      "shared_commit_touches": 3,
+      "file_type_count": 3,
+      "binary_files": 0,
+      "divergence_hours": 446.41083333333336,
+      "last_commit_gap_hours": 201.955,
+      "snapshot_conflict": 0
+    },
+    "shared_files": [
+      "axios.d.ts"
+    ],
+    "snapshot_conflict": 0,
+    "observed_at": 1445116090,
+    "feature_version": "1.0.0"
+  },
+  "precision": {
+    "risk_score": 0.10861700672600147,
+    "threshold": 0.6064933025812974,
+    "above_threshold": false,
+    "operating_point": "precision",
+    "risk_score_kind": "uncalibrated_model_score",
+    "operating_points": {
+      "balanced": {
+        "threshold": 0.3268790762894316,
+        "above_threshold": false
+      },
+      "precision": {
+        "threshold": 0.6064933025812974,
+        "above_threshold": false
+      }
+    },
+    "model_status": "research_candidate",
+    "features": {
+      "files_a": 4,
+      "files_b": 5,
+      "shared_files": 1,
+      "file_jaccard": 0.125,
+      "overlap_hunk_pairs": 0,
+      "line_overlap_files": 0,
+      "net_added_a": 16,
+      "net_deleted_a": 6,
+      "net_added_b": 194,
+      "net_deleted_b": 42,
+      "shared_net_churn": 30,
+      "commits_a": 3,
+      "commits_b": 1,
+      "authors_a": 2,
+      "authors_b": 1,
+      "shared_authors": 0,
+      "author_jaccard": 0.0,
+      "commit_churn_a": 23,
+      "commit_churn_b": 236,
+      "shared_commit_touches": 3,
+      "file_type_count": 3,
+      "binary_files": 0,
+      "divergence_hours": 446.41083333333336,
+      "last_commit_gap_hours": 201.955,
+      "snapshot_conflict": 0
+    },
+    "shared_files": [
+      "axios.d.ts"
+    ],
+    "snapshot_conflict": 0,
+    "observed_at": 1445116090,
+    "feature_version": "1.0.0"
+  }
+}

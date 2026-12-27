@@ -1,0 +1,46 @@
+{
+  "original_development_cases": 4449,
+  "added_development_cases": 2597,
+  "development_families": 38,
+  "selection": "Equal-weight mean of overall and currently-clean group-OOF average precision; no fresh-test labels.",
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "final_folds": 5,
+  "candidates": [
+    {
+      "max_leaf_nodes": 7,
+      "class_weight": null
+    },
+    {
+      "max_leaf_nodes": 7,
+      "class_weight": "balanced"
+    },
+    {
+      "max_leaf_nodes": 31,
+      "class_weight": null
+    },
+    {
+      "max_leaf_nodes": 31,
+      "class_weight": "balanced"
+    }
+  ],
+  "primary_operating_point": "balanced",
+  "original_test_excluded": true,
+  "fresh_repositories": [
+    "checkstyle/checkstyle",
+    "containerd/containerd",
+    "fluent/fluentd",
+    "gohugoio/hugo",
+    "jenkinsci/jenkins",
+    "scipy/scipy",
+    "sveltejs/svelte",
+    "uutils/coreutils"
+  ],
+  "supplement_protocol_sha256": "557bb12479d97266ee274d18025f49aa5afd40869897de6a7a455d7c20a97752",
+  "new_data_sha256": "c508118ab6d3ad52d2ce6668a2e96f82f71f737bd8b61af0db2ec53189f6f40c",
+  "old_data_sha256": "8ad85928f73ed97d1049e7e5e011f64b91c3ebb74d57244ebeaf7bb4309b0bca",
+  "trainer_sha256": "42b71e94ac3619e269966526ec17408d82c0f62c7baef4d797476923d8369fc6",
+  "validation_helper_sha256": "1cea461c323b4e0faec1e42f52b1d4bbb1636f12953c504f528b1829bb544823",
+  "extractor_sha256": "3cb3a2c1433904750f965173f7707554f977f1b633ca8d134c19eecd79c30021",
+  "threshold_rule": "F1 for balanced default; F0.5 for optional precision mode, selected solely from development OOF predictions."
+}

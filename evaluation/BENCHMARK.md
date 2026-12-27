@@ -1,41 +1,97 @@
-# ConflictRadar v3: expanded development and fresh evaluation
+# ConflictRadar v4: what changed and how well it works
 
-Development: 7,046 distinct 50% snapshot cases across 38 repository families. Added 2,597 development cases.
+v4 predicts whether two diverged branches will conflict **when they are eventually merged**, looking only at what was known halfway through the source branch's life.
 
-Eight preassigned repository families, never used for model or threshold selection; native replay labels generated after model freeze.
+## Result in one table
 
-Fresh primary evaluation: 2,047 cases, 423 conflicts, 7 repositories with eligible data.
+Balanced setting, 50% snapshots, repositories the model never saw.
 
-## Fresh primary comparison
+| Test set | Model | Precision | Recall | F1 | ROC-AUC | Average precision | False alarms | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Original v3 benchmark (2,047 merges, 423 conflicts, 7 repos) | v3 | 0.504 | 0.669 | 0.575 | 0.851 | 0.632 | 278 | 140 |
+| | **v4** | 0.525 | 0.773 | **0.625** | **0.880** | **0.666** | 296 | 96 |
+| New sealed set (2,715 merges, 884 conflicts, 10 repos) | v3 | 0.666 | 0.741 | 0.701 | 0.858 | 0.723 | 329 | 229 |
+| | **v4** | 0.604 | 0.861 | **0.710** | **0.886** | **0.791** | 499 | 123 |
 
-| Model or baseline | Precision | Recall | F1 | ROC-AUC | False positives | False negatives |
-|---|---:|---:|---:|---:|---:|---:|
-| v1_balanced | 0.4365 | 0.8132 | 0.5681 | 0.8436 | 444 | 79 |
-| v2_balanced | 0.5193 | 0.6667 | 0.5839 | 0.8511 | 261 | 141 |
-| v3_balanced | 0.5045 | 0.6690 | 0.5752 | 0.8514 | 278 | 140 |
-| v3_precision | 0.7304 | 0.3972 | 0.5145 | 0.8514 | 62 | 255 |
-| file_overlap | 0.3949 | 0.7376 | 0.5144 | 0.7216 | 478 | 111 |
-| file_line_overlap | 0.5492 | 0.4752 | 0.5095 | 0.6868 | 165 | 222 |
-| snapshot_trial_merge | 0.6124 | 0.4444 | 0.5151 | 0.6856 | 119 | 235 |
+### Pairs that merge cleanly today but conflict later
 
-## Future conflicts among currently clean pairs
+This is the early-warning case. A plain Git trial merge catches none of them.
 
-| Model or baseline | Cases | Conflicts | Precision | Recall | F1 |
-|---|---:|---:|---:|---:|---:|
-| v1_balanced | 1740 | 235 | 0.3029 | 0.6638 | 0.4160 |
-| v2_balanced | 1740 | 235 | 0.3447 | 0.4298 | 0.3826 |
-| v3_balanced | 1740 | 235 | 0.3424 | 0.4298 | 0.3811 |
-| v3_precision | 1740 | 235 | 0.2667 | 0.0170 | 0.0320 |
-| file_overlap | 1740 | 235 | 0.2592 | 0.5404 | 0.3503 |
-| file_line_overlap | 1740 | 235 | 0.3165 | 0.1064 | 0.1592 |
-| snapshot_trial_merge | 1740 | 235 | 0.0000 | 0.0000 | 0.0000 |
+| Test set | Model | Precision | Recall | F1 | ROC-AUC | Average precision |
+|---|---|---:|---:|---:|---:|---:|
+| Original (1,740 pairs, 235 conflicts) | v3 | 0.342 | 0.430 | 0.381 | 0.793 | 0.334 |
+| | **v4** | 0.373 | 0.600 | **0.460** | **0.829** | **0.375** |
+| Sealed (2,101 pairs, 408 conflicts) | v3 | 0.477 | 0.466 | 0.471 | 0.783 | 0.418 |
+| | **v4** | 0.428 | 0.718 | **0.537** | **0.828** | **0.528** |
 
-## Scope and reproducibility
+### Same number of false alarms, how many conflicts are caught?
 
-- Small number of fresh repository families; convenience sample, not representative of GitHub.
-- Historical native Git replays, not independently verified historical developer outcomes.
-- No automatic deployment. Model scores remain uncalibrated. Snapshot and branch-size eligibility rules remain unchanged.
+This removes the effect of v4 simply alerting more often. It was computed after the evaluation and chose nothing.
 
-The balanced F1 threshold is the v3 default; strict precision mode is optional. The selection objective equally weights overall and currently-clean average precision. Nested development folds and frozen thresholds are in development_evaluation.json. Per-repository metrics, fixed-model 25%/75% snapshot checks and exploratory family-bootstrap intervals are in fresh_evaluation.json.
+| Test set | False alarms allowed | v3 catches | v4 catches |
+|---|---:|---:|---:|
+| Original, all pairs | 278 | 283 of 423 | 317 of 423 |
+| Original, clean today | 194 | 101 of 235 | 122 of 235 |
+| Sealed, all pairs | 329 | 655 of 884 | 687 of 884 |
+| Sealed, clean today | 208 | 190 of 408 | 212 of 408 |
 
-All files live on D:. Existing v1/v2 artifacts and the original 42-repository manifest remain preserved. Expansion selection, provenance, ancestry audits and mining exclusions are in expansion-v3/, including its pre-training supplement/. Data-volume targets are not automatically satisfied by adding repositories.
+## How certain is the improvement?
+
+95% intervals for v4 minus v3, from 2,000 resamples of whole repositories:
+
+| | F1 | ROC-AUC | Average precision |
+|---|---|---|---|
+| Original benchmark | +0.032 to +0.079 | -0.001 to +0.063 | -0.027 to +0.103 |
+| Sealed set | -0.006 to +0.033 | +0.015 to +0.039 | +0.019 to +0.092 |
+
+- An interval above zero is a clear gain. F1 is clear on the original set; ROC-AUC and average precision are clear on the sealed set.
+- **Overall F1 on the sealed set is not a clear gain.** v4 misses far fewer conflicts there but raises more false alarms.
+- v4 is not better on every repository. Its F1 is lower on celery, ipython and jruby, and its ROC-AUC is lower on scipy.
+
+## Why v3 had stalled
+
+v3 saw 25 counts describing the two diffs. Trying other algorithms on those inputs did not help. v4 adds 105 signals:
+
+| Signal group | Examples |
+|---|---|
+| Branch behaviour | idle time, merges on each side, whether the branch already absorbed the target, duplicated commits |
+| Merge history of the repository | how often earlier merges conflicted, which files conflicted, how long branches usually stay open |
+| Edit proximity and file kinds | distance between edits, changelog / lock / generated files, shared folders |
+| File activity on the target | how often others edit the files this branch touches |
+
+Cross-validated average precision on development repositories: 0.681 with the v3 inputs, 0.740 with all inputs. Branch behaviour and merge history contribute most. The other two groups overlap with them and add little once they are present.
+
+Other changes: 16,437 development merges from 72 repositories (v3: 7,046 from 38 families), 25% and 75% snapshots added as extra training rows, and a blend of four boosted-tree models with a logistic regression.
+
+**Tried and dropped:** a separate file-level risk model (no gain), LightGBM and CatBoost (no gain over scikit-learn, and extra dependencies).
+
+## The ceiling
+
+In development data, only about a third of future conflicts among currently clean pairs involve a file the source branch had already edited. The rest come from edits not yet made. No model can see those; it can only estimate how likely they are. Metrics near 0.95 on this task would suggest leaked future information, not a better model.
+
+## Scores as probabilities
+
+On both test sets, predicted and observed conflict rates track each other closely, slightly overestimating in the 0.4 to 0.6 range of the sealed set. The API returns this as `calibrated_probability`. `risk_score` is still what the thresholds use.
+
+## Is it production ready?
+
+Good enough for an **advisory warning** that a person reads. Not good enough to **block merges automatically**: at the balanced setting, roughly 6 in 10 alerts on currently clean pairs do not end in a conflict. A pilot on real teams, with outcomes recorded, would be the next evidence needed.
+
+## How the evaluation was kept honest
+
+- Training and test repositories, including owner families, do not overlap. Both test lists were written down before any repository was cloned.
+- The v3 benchmark was first reproduced exactly: same 2,047 cases, same F1.
+- Features, settings and thresholds were chosen on development repositories only. The model was then frozen by hash and scored once.
+- Every signal uses only commits reachable from the two branches at the observation time. Automated test ATC-20 checks that later commits cannot change a score.
+- 24 of 24 live extractions matched the training rows exactly.
+- To save time, large development repositories mined late were capped at 900 or 500 eligible merges, taken in hash order. Test repositories were not affected. See `protocol.json`.
+
+## Limits
+
+- Test repositories are a convenience sample of open-source projects that use merge commits. Squash and rebase workflows are not represented.
+- Labels come from replaying merges with modern Git, not from developer reports.
+- The original 25%-to-75% snapshot checks, per-repository results and calibration bins are in `fresh_evaluation.json`. The v3 files are kept in `v3/`.
+
+## Reproduce
+
+`python training_v4/train_v4.py` rebuilds the model from `data/v4_development.npz` and prints both benchmark results.

@@ -8,7 +8,7 @@ It is a research candidate, not an automatic merge blocker. Scores are **uncalib
 
 1. Loads configured repositories from local bare Git mirrors.
 2. Lists branch pairs that have compatible two-sided divergence from a shared base.
-3. Extracts the frozen model's 25 Git-history features and runs the existing Python predictor.
+3. Extracts the frozen model's Git-history features (25 original, 105 added in v4) and runs the Python predictor.
 4. Saves the prediction, commit references, threshold decision, and feature details to PostgreSQL.
 5. Shows results in the Dashboard, Results & history, and Model & performance pages.
 
@@ -147,14 +147,15 @@ Use DBeaver or another PostgreSQL client with the same host, port, database, use
 
 ## Model and evaluation notes
 
-- Model: frozen `HistGradientBoostingClassifier`, version `1.0.0`.
-- Default balanced threshold: approximately `0.327`.
-- Precision operating-point threshold: approximately `0.606`.
+- Model: frozen v4 blend of four `HistGradientBoostingClassifier` models and a logistic regression, version `4.0.0`. It uses the original 25 features plus 105 history features.
+- Default balanced threshold: approximately `0.312`. Precision operating-point threshold: approximately `0.641`.
 - Thresholds change the score classification cutoff; they do not change the underlying model score.
-- The saved fresh evaluation covers 2,047 historical replay cases from 7 repository families. It is a convenience sample, not a representative sample of all GitHub repositories.
+- Held-out results: F1 `0.625` on the original benchmark (v3: `0.575`) and `0.710` on a new sealed set of 2,715 merges from 10 repositories (v3: `0.701`). Full results, uncertainty and limits are in `evaluation/BENCHMARK.md`.
+- Treat it as an advisory warning, not an automatic merge blocker.
 - Labels come from native Git merge replays, not independently verified developer outcomes.
 - `snapshot_conflict` (the observed trial-merge result) is one of the model's input features. A live trial merge is therefore not independent evidence of model performance.
 - Do not claim accuracy on a new repository without a labeled test set and confusion matrix.
+- To go back to v3, copy the files in `model/v3/` over `model/` and those in `evaluation/v3/` over `evaluation/`, then undo the v4 edits to the backend and tests with Git.
 
 ## Repository contents and exclusions
 

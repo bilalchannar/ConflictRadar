@@ -11,6 +11,7 @@ import joblib
 import numpy as np
 
 from engine import FEATURES, Extractor, ROOT, replay, pygit2
+from predict import predict, source_hash
 
 
 for environment_key in list(os.environ):
@@ -57,14 +58,18 @@ class AutomatedSuite(unittest.TestCase):
     def test_atc_01_model_load_schema_and_extractor_integrity(self):
         bundle = joblib.load(self.model_path)
         schema = json.loads(self.schema_path.read_text(encoding="utf-8"))
-        engine_hash = hashlib.sha256(self.engine_path.read_bytes()).hexdigest()
 
-        self.assertEqual(bundle["version"], "1.0.0")
-        self.assertEqual(bundle["feature_names"], FEATURES)
+        self.assertEqual(bundle["version"], "4.0.0")
+        self.assertEqual(bundle["base_feature_names"], FEATURES)
+        self.assertEqual(bundle["extended_feature_names"], schema["extended_feature_names"])
+        self.assertFalse(set(FEATURES) & set(bundle["extended_feature_names"]))
         self.assertEqual(schema["feature_names"], FEATURES)
         self.assertEqual(len(FEATURES), 25)
-        self.assertEqual(bundle["extractor_sha256"], engine_hash)
-        self.assertEqual(schema["extractor_sha256"], engine_hash)
+        for name, expected in bundle["extractor_hashes"].items():
+            self.assertEqual(source_hash(name), expected)
+        self.assertEqual(schema["extractor_hashes"], bundle["extractor_hashes"])
+        frozen = json.loads((self.root / "evaluation" / "frozen_model.json").read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(self.model_path.read_bytes()).hexdigest(), frozen["model_sha256"])
         self.assertIn("balanced", bundle["thresholds"])
         self.assertIn("precision", bundle["thresholds"])
 
@@ -98,9 +103,10 @@ class AutomatedSuite(unittest.TestCase):
             self.assertLessEqual(result["risk_score"], 1.0)
             self.assertEqual(result["risk_score_kind"], "uncalibrated_model_score")
             self.assertEqual(result["model_status"], "research_candidate")
-            self.assertEqual(result["model_version"], "1.0.0")
+            self.assertEqual(result["model_version"], "4.0.0")
+            self.assertTrue(0 <= result["calibrated_probability"] <= 1)
             self.assertEqual(result["threshold_source"], "model_default")
-            self.assertEqual(result["threshold"], 0.3268790762894316)
+            self.assertEqual(result["threshold"], 0.312272859834526)
             self.assertEqual(
                 result["above_threshold"],
                 result["risk_score"] >= result["threshold"],
@@ -234,6 +240,41 @@ class AutomatedSuite(unittest.TestCase):
             threshold = bundle["thresholds"][operating_point]
             self.assertGreaterEqual(threshold, 0.0)
             self.assertLessEqual(threshold, 1.0)
+
+    # ATC-19: The archived v3 model is still served, unchanged, by the same predictor.
+    def test_atc_19_archived_v3_model_still_predicts(self):
+        request = json.loads(self.request_path.read_text(encoding="utf-8"))
+        request["repository_path"] = str(self.fixture_path)
+        old = predict(self.root / "model" / "v3" / "conflictradar.joblib", request, "balanced")
+        new = predict(self.model_path, request, "balanced")
+        self.assertEqual(old["model_version"], "1.0.0")
+        self.assertEqual(old["threshold"], 0.3268790762894316)
+        self.assertNotIn("extended_features", old)
+        self.assertEqual(old["features"], new["features"])
+
+    # ATC-20: Nothing committed after the observation time can change a prediction.
+    def test_atc_20_later_commits_do_not_change_the_score(self):
+        folder = Path(tempfile.mkdtemp(prefix="atc-leak-", dir=ROOT / "work"))
+        repo = pygit2.init_repository(str(folder / "leak.git"), bare=True)
+
+        def commit(files, parents, timestamp, author):
+            builder = repo.TreeBuilder()
+            for name, content in files.items():
+                builder.insert(name, repo.create_blob(content), pygit2.GIT_FILEMODE_BLOB)
+            signature = pygit2.Signature(author, f"{author}@test.invalid", timestamp, 0)
+            return str(repo.create_commit(None, signature, signature, "fixture", builder.write(),
+                                          [pygit2.Oid(hex=parent) for parent in parents]))
+
+        base = commit({"a.txt": "1\n2\n3\n", "b.txt": "x\n"}, [], 1000000000, "base")
+        left = commit({"a.txt": "one\n2\n3\n", "b.txt": "x\n"}, [base], 1000003600, "left")
+        right = commit({"a.txt": "1\n2\n3\n", "b.txt": "y\n"}, [base], 1000007200, "right")
+        request = {"repository_path": repo.path, "branch_a": left, "branch_b": right, "observed_at": 1000010800}
+        before = predict(self.model_path, request, "balanced")
+        later = commit({"a.txt": "one\n2\n3\n", "b.txt": "clash\n"}, [left], 1000014400, "left")
+        repo.references.create("refs/heads/main", pygit2.Oid(hex=later))
+        after = predict(self.model_path, request, "balanced")
+        self.assertEqual(before["risk_score"], after["risk_score"])
+        self.assertEqual(before["extended_features"], after["extended_features"])
 
 
 if __name__ == "__main__":
