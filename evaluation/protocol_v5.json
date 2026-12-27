@@ -1,0 +1,889 @@
+{
+ "registered_at": "2026-12-27T07:37:05.197589+00:00",
+ "rule": "Registered before cloning any new repository. sealed_test_v5 is scored once, after the v5 model is frozen by hash, with v4 and v5 side by side. already_seen_test repositories are never used to fit or choose anything.",
+ "selection": "Candidate pool of 60 public repositories whose owners were never used in v1-v4. Repositories above 420 MB or without readable metadata were dropped. Within each language group, candidates were ordered by sha256(\"v5-sealed:\"+name); the first ones went to the sealed set and the rest to development.",
+ "dropped": [
+  "TryGhost/Ghost",
+  "bazelbuild/bazel",
+  "opencv/opencv",
+  "php/php-src",
+  "FFmpeg/FFmpeg",
+  "sebastianbergmann/phpunit",
+  "ocaml/ocaml"
+ ],
+ "cases": "Two-parent merges reachable from branches or tags, both sides diverged, same snapshot rule and labels as v4. At most 600 eligible merges per sealed repository, taken in case-hash order. Every sealed repository is reported, including small ones.",
+ "primary": "50% snapshots. Pairwise difference v5 minus v4 in average precision, (a) on all pairs and (b) on pairs that merge cleanly at prediction time. 95% intervals from 2,000 resamples of whole repository owners.",
+ "decision": "v5 replaces v4 only if both intervals are above zero and F1 at the balanced setting is not lower on (a) or (b). Otherwise v4 stays active.",
+ "repositories": [
+  {
+   "repository": "pallets/flask",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "psf/requests",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "pytest-dev/pytest",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "encode/httpx",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "pallets/click",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "django/django",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "sympy/sympy",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "expressjs/express",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "koajs/koa",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "axios/axios",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "reduxjs/redux",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "tj/commander.js",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "webpack/webpack",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "eslint/eslint",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "gin-gonic/gin",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "labstack/echo",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "spf13/cobra",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "go-chi/chi",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "sirupsen/logrus",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "prometheus/prometheus",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "spf13/viper",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "clap-rs/clap",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "serde-rs/serde",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "tokio-rs/axum",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "BurntSushi/ripgrep",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "rayon-rs/rayon",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "tokio-rs/tokio",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "rust-lang/cargo",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "junit-team/junit4",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "mockito/mockito",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "google/gson",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "square/okhttp",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "square/retrofit",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "junit-team/junit5",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "spring-projects/spring-boot",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "sinatra/sinatra",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "puma/puma",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "rack/rack",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "rubocop/rubocop",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "rspec/rspec-core",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "rails/rails",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "jekyll/jekyll",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "scikit-learn/scikit-learn",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "matplotlib/matplotlib",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "scipy/scipy",
+   "language_group": "Python",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "nodejs/node",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "vitejs/vite",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "sveltejs/svelte",
+   "language_group": "JavaScript-TypeScript",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "etcd-io/etcd",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "hashicorp/consul",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "gohugoio/hugo",
+   "language_group": "Go",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "nushell/nushell",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "sharkdp/fd",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "uutils/coreutils",
+   "language_group": "Rust",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "apache/commons-lang",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "netty/netty",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "checkstyle/checkstyle",
+   "language_group": "Java-JVM",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "discourse/discourse",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "sidekiq/sidekiq",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "fluent/fluentd",
+   "language_group": "Ruby",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "containerd/containerd",
+   "language_group": "Go",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "jenkinsci/jenkins",
+   "language_group": "Java-JVM",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "numpy/numpy",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "astropy/astropy",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "pandas-dev/pandas",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "scrapy/scrapy",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "sphinx-doc/sphinx",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "emberjs/ember.js",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "less/less.js",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "moby/moby",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "docker/cli",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "containers/podman",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "alacritty/alacritty",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "hyperium/hyper",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "ReactiveX/RxJava",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "Homebrew/brew",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "spree/spree",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "mastodon/mastodon",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "git/git",
+   "language_group": "C-Cpp",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "bitcoin/bitcoin",
+   "language_group": "C-Cpp",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "redis/redis",
+   "language_group": "C-Cpp",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "symfony/symfony",
+   "language_group": "PHP",
+   "role": "development",
+   "origin": "v4"
+  },
+  {
+   "repository": "celery/celery",
+   "language_group": "Python",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "ipython/ipython",
+   "language_group": "Python",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "babel/babel",
+   "language_group": "JavaScript-TypeScript",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "mozilla/pdf.js",
+   "language_group": "JavaScript-TypeScript",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "traefik/traefik",
+   "language_group": "Go",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "opencontainers/runc",
+   "language_group": "Go",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "diesel-rs/diesel",
+   "language_group": "Rust",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "jruby/jruby",
+   "language_group": "Java-JVM",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "fastlane/fastlane",
+   "language_group": "Ruby",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "composer/composer",
+   "language_group": "PHP",
+   "role": "already_seen_test",
+   "origin": "v4"
+  },
+  {
+   "repository": "beetbox/beets",
+   "language_group": "Python",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "pypa/pip",
+   "language_group": "Python",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "buildbot/buildbot",
+   "language_group": "Python",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "borgbackup/borg",
+   "language_group": "Python",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "spyder-ide/spyder",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "qutebrowser/qutebrowser",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "mne-tools/mne-python",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "mitmproxy/mitmproxy",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "jupyter/notebook",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "twisted/twisted",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "certbot/certbot",
+   "language_group": "Python",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "videojs/video.js",
+   "language_group": "JavaScript-TypeScript",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "chartjs/Chart.js",
+   "language_group": "JavaScript-TypeScript",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "Leaflet/Leaflet",
+   "language_group": "JavaScript-TypeScript",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "meteor/meteor",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "gulpjs/gulp",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "mochajs/mocha",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "hapijs/hapi",
+   "language_group": "JavaScript-TypeScript",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "kubernetes/minikube",
+   "language_group": "Go",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "syncthing/syncthing",
+   "language_group": "Go",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "influxdata/telegraf",
+   "language_group": "Go",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "ethereum/go-ethereum",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "helm/helm",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "caddyserver/caddy",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "restic/restic",
+   "language_group": "Go",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "crossbeam-rs/crossbeam",
+   "language_group": "Rust",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "sfackler/rust-openssl",
+   "language_group": "Rust",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "actix/actix-web",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "image-rs/image",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "PyO3/pyo3",
+   "language_group": "Rust",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "dropwizard/dropwizard",
+   "language_group": "Java-JVM",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "micrometer-metrics/micrometer",
+   "language_group": "Java-JVM",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "scala/scala",
+   "language_group": "Java-JVM",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "jetty/jetty.project",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "openzipkin/zipkin",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "reactor/reactor-core",
+   "language_group": "Java-JVM",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "activeadmin/activeadmin",
+   "language_group": "Ruby",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "vcr/vcr",
+   "language_group": "Ruby",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "chef/chef",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "middleman/middleman",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "capistrano/capistrano",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "puppetlabs/puppet",
+   "language_group": "Ruby",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "SFML/SFML",
+   "language_group": "C-Cpp",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "tmux/tmux",
+   "language_group": "C-Cpp",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "libgit2/libgit2",
+   "language_group": "C-Cpp",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "neovim/neovim",
+   "language_group": "C-Cpp",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "yiisoft/yii2",
+   "language_group": "PHP",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "guzzle/guzzle",
+   "language_group": "PHP",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "cakephp/cakephp",
+   "language_group": "PHP",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "doctrine/orm",
+   "language_group": "PHP",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "laravel/framework",
+   "language_group": "PHP",
+   "role": "development",
+   "origin": "v5"
+  },
+  {
+   "repository": "phoenixframework/phoenix",
+   "language_group": "Other",
+   "role": "sealed_test_v5",
+   "origin": "v5"
+  },
+  {
+   "repository": "elixir-lang/elixir",
+   "language_group": "Other",
+   "role": "development",
+   "origin": "v5"
+  }
+ ]
+}
